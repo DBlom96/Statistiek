@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.19)  5 NOV 2026 15:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.19)  25 NOV 2026 21:02
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1294,12 +1294,12 @@ File: pgflibrarycurvilinear.code.tex 2023-01-15 v3.1.10 (3.1.10)
 File: tikzlibrarypatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrarypatterns.code.tex
 File: pgflibrarypatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (enabled_lectures.tex (../colleges/college_3_P&S.tex
+))) (enabled_lectures.tex (../colleges/college_4_P&S.tex
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'dutch'.
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 7.
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 15.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (main.aux
@@ -1308,24 +1308,24 @@ Package babel Info: 'dutch' activates 'dutch' shorthands.
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1380,70 +1380,70 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 7.
+Package hyperref Info: Link coloring OFF on input line 15.
  (main.out) (main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 7.
+(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 15.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 7.
+(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 15.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 7.
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 15.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 7.
+(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 15.
 \symnumbers=\mathgroup11
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 7.
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 15.
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
-(Font)              `pureletters' in the math version `normal' on input line 7.
+(Font)              `pureletters' in the math version `normal' on input line 15.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  OT1/mathkerncmss/m/sl --> T1/lmss/m/it on input line 7.
+(Font)                  OT1/mathkerncmss/m/sl --> T1/lmss/m/it on input line 15.
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
-(Font)              `pureletters' in the math version `bold' on input line 7.
+(Font)              `pureletters' in the math version `bold' on input line 15.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/m/it on input line 7.
+(Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/m/it on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 7.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 7.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 7.
+(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 15.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 15.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 7.
+(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 7.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 7.
+(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 15.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 7.
+(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 7.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 7.
+(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 15.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 7.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 7.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 15.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 7.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 15.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 7.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 7.
+(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 7.
+(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 7.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 7.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 15.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 7.
-LaTeX Font Info:    Redeclaring symbol font `boldpureletters' on input line 7.
+(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 15.
+LaTeX Font Info:    Redeclaring symbol font `boldpureletters' on input line 15.
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
-(Font)              `boldpureletters' in the math version `normal' on input line 7.
+(Font)              `boldpureletters' in the math version `normal' on input line 15.
 LaTeX Font Info:    Overwriting symbol font `boldpureletters' in version `normal'
-(Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/bx/it on input line 7.
+(Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/bx/it on input line 15.
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
-(Font)              `boldpureletters' in the math version `bold' on input line 7.
+(Font)              `boldpureletters' in the math version `bold' on input line 15.
 LaTeX Font Info:    Overwriting symbol font `boldpureletters' in version `bold'
-(Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/bx/it on input line 7.
+(Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/bx/it on input line 15.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-basic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
 ) (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-bibliography-dictionary-English.dict
@@ -1460,13 +1460,13 @@ Dictionary: translator-theorem-dictionary, Language: English
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen463
 \MT@vwid@rightmargin=\dimen464
-LaTeX Info: Redefining \microtypecontext on input line 7.
-Package microtype Info: Applying patch `item' on input line 7.
-Package microtype Info: Applying patch `toc' on input line 7.
-Package microtype Info: Applying patch `eqnum' on input line 7.
-Package microtype Info: Applying patch `footnote' on input line 7.
-Package microtype Info: Applying patch `verbatim' on input line 7.
-LaTeX Info: Redefining \microtypesetup on input line 7.
+LaTeX Info: Redefining \microtypecontext on input line 15.
+Package microtype Info: Applying patch `item' on input line 15.
+Package microtype Info: Applying patch `toc' on input line 15.
+Package microtype Info: Applying patch `eqnum' on input line 15.
+Package microtype Info: Applying patch `footnote' on input line 15.
+Package microtype Info: Applying patch `verbatim' on input line 15.
+LaTeX Info: Redefining \microtypesetup on input line 15.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1485,7 +1485,7 @@ Package microtype Info: Loading generic protrusion settings for font family
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\translations-basic-dictionary-dutch.trsl
 File: translations-basic-dictionary-dutch.trsl (dutch translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `dutch'. on input line 7.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `dutch'. on input line 15.
 \c__nicematrix_shift_Ldots_last_row_dim=\dimen465
 \c__nicematrix_innersep_middle_dim=\dimen466
 
@@ -1496,7 +1496,7 @@ Package pgfplots notification 'compat/show suggested version=true': document has
 [1
 
 {C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}]
-LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 45.
+LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 42.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1504,94 +1504,77 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 45.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 42.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 45.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 42.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 45.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 42.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 45.
+(Font)              <10.95> on input line 42.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 45.
+(Font)              <8> on input line 42.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 45.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 45.
+(Font)              <6> on input line 42.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 45.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 45.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 45.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 45.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 45.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 42.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 42.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 42.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 42.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 )
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <10> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 45.
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <7> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 45.
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <5> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 45.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <10.95> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 42.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <8> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 42.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <6> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 42.
 
 
 [2
 
-{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}] (main.toc
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 6.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 6.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 6.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 6.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 6.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 6.
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <10.95> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 6.
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <8> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 6.
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <6> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 6.
-)
+{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}] (main.toc)
 
 [3
 
 ]
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 82.
- (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
-File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
+<../tikz/3_prob_vs_stat.pdf, id=91, 331.47037pt x 64.03423pt>
+File: ../tikz/3_prob_vs_stat.pdf Graphic file (type pdf)
+<use ../tikz/3_prob_vs_stat.pdf>
+Package pdftex.def Info: ../tikz/3_prob_vs_stat.pdf  used on input line 57.
+(pdftex.def)             Requested size: 331.46954pt x 64.03406pt.
+
 
 [4
 
-{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+ <../tikz/3_prob_vs_stat.pdf>]
 
 [5
 
-]
+{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
 [6
 
@@ -1608,6 +1591,13 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 [9
 
 ]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 123.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <12> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 123.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 123.
+
 
 [10
 
@@ -1616,71 +1606,49 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 [11
 
 ]
-<../figures/3_voorbeeld_normalcdf.png, id=176, 722.7pt x 361.35pt>
-File: ../figures/3_voorbeeld_normalcdf.png Graphic file (type png)
-<use ../figures/3_voorbeeld_normalcdf.png>
-Package pdftex.def Info: ../figures/3_voorbeeld_normalcdf.png  used on input line 137.
-(pdftex.def)             Requested size: 308.06367pt x 154.03212pt.
-
 
 [12
 
- <../figures/3_voorbeeld_normalcdf.png>]
-<../figures/3_voorbeeld_invnorm_LEFT.png, id=187, 578.16pt x 433.62pt>
-File: ../figures/3_voorbeeld_invnorm_LEFT.png Graphic file (type png)
-<use ../figures/3_voorbeeld_invnorm_LEFT.png>
-Package pdftex.def Info: ../figures/3_voorbeeld_invnorm_LEFT.png  used on input line 137.
-(pdftex.def)             Requested size: 154.03183pt x 115.52408pt.
-<../figures/3_voorbeeld_invnorm_RIGHT.png, id=188, 578.16pt x 433.62pt>
-File: ../figures/3_voorbeeld_invnorm_RIGHT.png Graphic file (type png)
-<use ../figures/3_voorbeeld_invnorm_RIGHT.png>
-Package pdftex.def Info: ../figures/3_voorbeeld_invnorm_RIGHT.png  used on input line 137.
-(pdftex.def)             Requested size: 154.03183pt x 115.52408pt.
+]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 139.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 139.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 139.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 139.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <7> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 139.
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 139.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <10> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 139.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <7> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 139.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <5> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 139.
 
 
 [13
 
- <../figures/3_voorbeeld_invnorm_LEFT.png> <../figures/3_voorbeeld_invnorm_RIGHT.png>]
-<../figures/3_voorbeeld_binompdf.png, id=199, 578.16pt x 361.35pt>
-File: ../figures/3_voorbeeld_binompdf.png Graphic file (type png)
-<use ../figures/3_voorbeeld_binompdf.png>
-Package pdftex.def Info: ../figures/3_voorbeeld_binompdf.png  used on input line 137.
-(pdftex.def)             Requested size: 256.72147pt x 160.45012pt.
-
+]
 
 [14
 
- <../figures/3_voorbeeld_binompdf.png>]
-<../figures/3_voorbeeld_binomcdf.png, id=208, 578.16pt x 361.35pt>
-File: ../figures/3_voorbeeld_binomcdf.png Graphic file (type png)
-<use ../figures/3_voorbeeld_binomcdf.png>
-Package pdftex.def Info: ../figures/3_voorbeeld_binomcdf.png  used on input line 137.
-(pdftex.def)             Requested size: 256.72147pt x 160.45012pt.
-
+]
 
 [15
 
- <../figures/3_voorbeeld_binomcdf.png>]
-<../figures/3_voorbeeld_poissonpdf.png, id=217, 578.16pt x 361.35pt>
-File: ../figures/3_voorbeeld_poissonpdf.png Graphic file (type png)
-<use ../figures/3_voorbeeld_poissonpdf.png>
-Package pdftex.def Info: ../figures/3_voorbeeld_poissonpdf.png  used on input line 137.
-(pdftex.def)             Requested size: 256.72147pt x 160.45012pt.
-
+]
 
 [16
 
- <../figures/3_voorbeeld_poissonpdf.png>]
-<../figures/3_voorbeeld_poissoncdf.png, id=226, 578.16pt x 361.35pt>
-File: ../figures/3_voorbeeld_poissoncdf.png Graphic file (type png)
-<use ../figures/3_voorbeeld_poissoncdf.png>
-Package pdftex.def Info: ../figures/3_voorbeeld_poissoncdf.png  used on input line 137.
-(pdftex.def)             Requested size: 256.72147pt x 160.45012pt.
-
+]
 
 [17
 
- <../figures/3_voorbeeld_poissoncdf.png>]
+]
 
 [18
 
@@ -1713,13 +1681,6 @@ Package pdftex.def Info: ../figures/3_voorbeeld_poissoncdf.png  used on input li
 [25
 
 ]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 198.
-LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <12> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 198.
-LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 198.
-
 
 [26
 
@@ -1755,27 +1716,43 @@ LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
 
 [34
 
-] (main.toc)
+]
 
 [35
 
-]
+] (main.toc)
 
 [36
 
 ]
+Overfull \vbox (18.39491pt too high) detected at line 249
+ []
+
+
 
 [37
 
 ]
+Overfull \vbox (18.39491pt too high) detected at line 249
+ []
+
+
 
 [38
 
 ]
+Overfull \vbox (18.39491pt too high) detected at line 249
+ []
+
+
 
 [39
 
 ]
+Overfull \vbox (18.39491pt too high) detected at line 249
+ []
+
+
 
 [40
 
@@ -1828,6 +1805,10 @@ LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
 [52
 
 ]
+Overfull \vbox (2.05882pt too high) detected at line 309
+ []
+
+
 
 [53
 
@@ -1863,26 +1844,15 @@ LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
 
 [61
 
-] (main.toc)
+]
 
 [62
 
 ]
-<../tikz/3_prob_vs_stat.pdf, id=608, 331.47037pt x 64.03423pt>
-File: ../tikz/3_prob_vs_stat.pdf Graphic file (type pdf)
-<use ../tikz/3_prob_vs_stat.pdf>
-Package pdftex.def Info: ../tikz/3_prob_vs_stat.pdf  used on input line 355.
-(pdftex.def)             Requested size: 331.46954pt x 64.03406pt.
-
 
 [63
 
- <../tikz/3_prob_vs_stat.pdf>]
-Overfull \hbox (2.5945pt too wide) in paragraph at lines 371--371
- [] 
- []
-
-
+]
 
 [64
 
@@ -1890,7 +1860,7 @@ Overfull \hbox (2.5945pt too wide) in paragraph at lines 371--371
 
 [65
 
-]
+] (main.toc)
 
 [66
 
@@ -1930,7 +1900,7 @@ Overfull \hbox (2.5945pt too wide) in paragraph at lines 371--371
 
 [75
 
-] (main.toc)
+]
 
 [76
 
@@ -1963,6 +1933,10 @@ Overfull \hbox (2.5945pt too wide) in paragraph at lines 371--371
 [83
 
 ]
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 554.
+ (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 
 [84
 
@@ -1971,24 +1945,24 @@ Overfull \hbox (2.5945pt too wide) in paragraph at lines 371--371
 [85
 
 ]
+<../figures/4_chisq_pvalue.png, id=808, 1236.87094pt x 697.8572pt>
+File: ../figures/4_chisq_pvalue.png Graphic file (type png)
+<use ../figures/4_chisq_pvalue.png>
+Package pdftex.def Info: ../figures/4_chisq_pvalue.png  used on input line 561.
+(pdftex.def)             Requested size: 325.17949pt x 183.47243pt.
+
 
 [86
 
-]
+ <../figures/4_chisq_pvalue.png>] (main.toc)
 
 [87
 
 ]
-<../figures/./3_unbiased_estimators.png, id=855, 867.24pt x 433.62pt>
-File: ../figures/./3_unbiased_estimators.png Graphic file (type png)
-<use ../figures/./3_unbiased_estimators.png>
-Package pdftex.def Info: ../figures/./3_unbiased_estimators.png  used on input line 494.
-(pdftex.def)             Requested size: 308.06367pt x 154.0321pt.
-
 
 [88
 
- <../figures/./3_unbiased_estimators.png>]
+]
 
 [89
 
@@ -2001,14 +1975,26 @@ Package pdftex.def Info: ../figures/./3_unbiased_estimators.png  used on input l
 [91
 
 ]
+<../figures/4_scatter_plot_1.png, id=865, 634.2897pt x 370.7451pt>
+File: ../figures/4_scatter_plot_1.png Graphic file (type png)
+<use ../figures/4_scatter_plot_1.png>
+Package pdftex.def Info: ../figures/4_scatter_plot_1.png  used on input line 780.
+(pdftex.def)             Requested size: 325.17949pt x 190.06749pt.
+
 
 [92
 
-]
+ <../figures/4_scatter_plot_1.png>]
+<../figures/4_scatter_plot_2.png, id=877, 634.2897pt x 370.7451pt>
+File: ../figures/4_scatter_plot_2.png Graphic file (type png)
+<use ../figures/4_scatter_plot_2.png>
+Package pdftex.def Info: ../figures/4_scatter_plot_2.png  used on input line 788.
+(pdftex.def)             Requested size: 256.72147pt x 150.05476pt.
+
 
 [93
 
-]
+ <../figures/4_scatter_plot_2.png>]
 
 [94
 
@@ -2026,19 +2012,6 @@ Package pdftex.def Info: ../figures/./3_unbiased_estimators.png  used on input l
 
 ]
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 601.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\sigma' on input line 601.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 601.
-
-(main.toc)
-
 [98
 
 ]
@@ -2050,14 +2023,30 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [100
 
 ]
+<../figures/4_correlation_examples.png, id=943, 1445.4pt x 660.96938pt>
+File: ../figures/4_correlation_examples.png Graphic file (type png)
+<use ../figures/4_correlation_examples.png>
+Package pdftex.def Info: ../figures/4_correlation_examples.png  used on input line 829.
+(pdftex.def)             Requested size: 325.17949pt x 148.7016pt.
+
 
 [101
 
-]
+ <../figures/4_correlation_examples.png>]
+File: ../figures/4_correlation_examples.png Graphic file (type png)
+<use ../figures/4_correlation_examples.png>
+Package pdftex.def Info: ../figures/4_correlation_examples.png  used on input line 829.
+(pdftex.def)             Requested size: 325.17949pt x 148.7016pt.
+
 
 [102
 
 ]
+File: ../figures/4_correlation_examples.png Graphic file (type png)
+<use ../figures/4_correlation_examples.png>
+Package pdftex.def Info: ../figures/4_correlation_examples.png  used on input line 829.
+(pdftex.def)             Requested size: 325.17949pt x 148.7016pt.
+
 
 [103
 
@@ -2070,29 +2059,130 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [105
 
 ]
-<../figures/3_prediction_interval_z.png, id=1014, 578.16pt x 361.35pt>
-File: ../figures/3_prediction_interval_z.png Graphic file (type png)
-<use ../figures/3_prediction_interval_z.png>
-Package pdftex.def Info: ../figures/3_prediction_interval_z.png  used on input line 655.
-(pdftex.def)             Requested size: 239.60567pt x 149.75345pt.
-
 
 [106
 
- <../figures/3_prediction_interval_z.png>]
-File: ../figures/3_prediction_interval_z.png Graphic file (type png)
-<use ../figures/3_prediction_interval_z.png>
-Package pdftex.def Info: ../figures/3_prediction_interval_z.png  used on input line 655.
-(pdftex.def)             Requested size: 239.60567pt x 149.75345pt.
+]
+<../figures/4_spurious_correlation.png, id=995, 602.25pt x 453.695pt>
+File: ../figures/4_spurious_correlation.png Graphic file (type png)
+<use ../figures/4_spurious_correlation.png>
+Package pdftex.def Info: ../figures/4_spurious_correlation.png  used on input line 900.
+(pdftex.def)             Requested size: 154.03183pt x 116.03337pt.
+<../figures/4_ice_cream_shark_attacks.png, id=996, 963.6pt x 542.025pt>
+File: ../figures/4_ice_cream_shark_attacks.png Graphic file (type png)
+<use ../figures/4_ice_cream_shark_attacks.png>
+Package pdftex.def Info: ../figures/4_ice_cream_shark_attacks.png  used on input line 900.
+(pdftex.def)             Requested size: 154.03183pt x 86.64305pt.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 900.
+ (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+[]|[]$\T1/lmtt/m/n/6 https : / / www . tylervigen . com /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 spurious / correlation / 14396 _
+ []
+
+
+Overfull \hbox (4.33691pt too wide) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 masters-[]degrees-[]awarded-[]in-[]military-[]technologies _
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 correlates-[]with _
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+[]|[]$\T1/lmtt/m/n/6 https : / / biostatsquid . com /
+ []
+
 
 
 [107
 
-]
+ <../figures/4_spurious_correlation.png> <../figures/4_ice_cream_shark_attacks.png>]
+File: ../figures/4_spurious_correlation.png Graphic file (type png)
+<use ../figures/4_spurious_correlation.png>
+Package pdftex.def Info: ../figures/4_spurious_correlation.png  used on input line 900.
+(pdftex.def)             Requested size: 154.03183pt x 116.03337pt.
+File: ../figures/4_ice_cream_shark_attacks.png Graphic file (type png)
+<use ../figures/4_ice_cream_shark_attacks.png>
+Package pdftex.def Info: ../figures/4_ice_cream_shark_attacks.png  used on input line 900.
+(pdftex.def)             Requested size: 154.03183pt x 86.64305pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+[]|[]$\T1/lmtt/m/n/6 https : / / www . tylervigen . com /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 spurious / correlation / 14396 _
+ []
+
+
+Overfull \hbox (4.33691pt too wide) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 masters-[]degrees-[]awarded-[]in-[]military-[]technologies _
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 correlates-[]with _
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+[]|[]$\T1/lmtt/m/n/6 https : / / biostatsquid . com /
+ []
+
+
 
 [108
 
 ]
+File: ../figures/4_spurious_correlation.png Graphic file (type png)
+<use ../figures/4_spurious_correlation.png>
+Package pdftex.def Info: ../figures/4_spurious_correlation.png  used on input line 900.
+(pdftex.def)             Requested size: 154.03183pt x 116.03337pt.
+File: ../figures/4_ice_cream_shark_attacks.png Graphic file (type png)
+<use ../figures/4_ice_cream_shark_attacks.png>
+Package pdftex.def Info: ../figures/4_ice_cream_shark_attacks.png  used on input line 900.
+(pdftex.def)             Requested size: 154.03183pt x 86.64305pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+[]|[]$\T1/lmtt/m/n/6 https : / / www . tylervigen . com /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 spurious / correlation / 14396 _
+ []
+
+
+Overfull \hbox (4.33691pt too wide) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 masters-[]degrees-[]awarded-[]in-[]military-[]technologies _
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+\T1/lmtt/m/n/6 correlates-[]with _
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 900--900
+[]|[]$\T1/lmtt/m/n/6 https : / / biostatsquid . com /
+ []
+
+
 
 [109
 
@@ -2144,7 +2234,7 @@ Package pdftex.def Info: ../figures/3_prediction_interval_z.png  used on input l
 
 [121
 
-]
+] (main.toc)
 
 [122
 
@@ -2182,30 +2272,33 @@ Package pdftex.def Info: ../figures/3_prediction_interval_z.png  used on input l
 
 ]
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 806.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\sigma' on input line 806.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 806.
-
-(main.toc)
-
 [131
 
 ]
+<../figures/4_random_lines.png, id=1219, 634.2897pt x 370.7451pt>
+File: ../figures/4_random_lines.png Graphic file (type png)
+<use ../figures/4_random_lines.png>
+Package pdftex.def Info: ../figures/4_random_lines.png  used on input line 1031.
+(pdftex.def)             Requested size: 308.06367pt x 180.06572pt.
+
 
 [132
 
-]
+ <../figures/4_random_lines.png>]
+<../figures/4_least_squares.png, id=1230, 634.2897pt x 370.7451pt>
+File: ../figures/4_least_squares.png Graphic file (type png)
+<use ../figures/4_least_squares.png>
+Package pdftex.def Info: ../figures/4_least_squares.png  used on input line 1045.
+(pdftex.def)             Requested size: 239.60567pt x 140.04735pt.
+
+Overfull \vbox (4.7835pt too high) detected at line 1045
+ []
+
+
 
 [133
 
-]
+ <../figures/4_least_squares.png>]
 
 [134
 
@@ -2230,21 +2323,10 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [139
 
 ]
-<../figures/3_prediction_interval_t.png, id=1297, 578.16pt x 361.35pt>
-File: ../figures/3_prediction_interval_t.png Graphic file (type png)
-<use ../figures/3_prediction_interval_t.png>
-Package pdftex.def Info: ../figures/3_prediction_interval_t.png  used on input line 875.
-(pdftex.def)             Requested size: 239.60567pt x 149.75345pt.
-
 
 [140
 
- <../figures/3_prediction_interval_t.png>]
-File: ../figures/3_prediction_interval_t.png Graphic file (type png)
-<use ../figures/3_prediction_interval_t.png>
-Package pdftex.def Info: ../figures/3_prediction_interval_t.png  used on input line 875.
-(pdftex.def)             Requested size: 239.60567pt x 149.75345pt.
-
+]
 
 [141
 
@@ -2257,10 +2339,16 @@ Package pdftex.def Info: ../figures/3_prediction_interval_t.png  used on input l
 [143
 
 ]
+<../figures/4_regression_line.png, id=1319, 863.6265pt x 370.7451pt>
+File: ../figures/4_regression_line.png Graphic file (type png)
+<use ../figures/4_regression_line.png>
+Package pdftex.def Info: ../figures/4_regression_line.png  used on input line 1110.
+(pdftex.def)             Requested size: 325.17949pt x 139.60043pt.
+
 
 [144
 
-]
+ <../figures/4_regression_line.png>]
 
 [145
 
@@ -2284,430 +2372,13 @@ Package pdftex.def Info: ../figures/3_prediction_interval_t.png  used on input l
 
 [150
 
-]
+] (main.toc)
 
 [151
 
 ]
 
 [152
-
-]
-
-[153
-
-]
-
-[154
-
-]
-
-[155
-
-]
-
-[156
-
-]
-
-[157
-
-]
-
-[158
-
-]
-
-[159
-
-]
-
-[160
-
-]
-
-[161
-
-]
-
-[162
-
-]
-
-[163
-
-]
-
-[164
-
-]
-
-[165
-
-]
-
-[166
-
-]
-
-[167
-
-]
-
-[168
-
-] (main.toc)
-
-[169
-
-]
-
-[170
-
-]
-
-[171
-
-]
-
-[172
-
-]
-
-[173
-
-]
-
-[174
-
-]
-
-[175
-
-]
-
-[176
-
-]
-
-[177
-
-]
-
-[178
-
-]
-
-[179
-
-]
-
-[180
-
-]
-
-[181
-
-]
-
-[182
-
-]
-
-[183
-
-]
-
-[184
-
-]
-
-[185
-
-]
-<../figures/./3_linkszijdig.png, id=1669, 1084.05pt x 433.62pt>
-File: ../figures/./3_linkszijdig.png Graphic file (type png)
-<use ../figures/./3_linkszijdig.png>
-Package pdftex.def Info: ../figures/./3_linkszijdig.png  used on input line 1136.
-(pdftex.def)             Requested size: 325.17949pt x 130.06715pt.
-
-
-[186
-
- <../figures/./3_linkszijdig.png>]
-<../figures/./3_tweezijdig.png, id=1678, 1084.05pt x 433.62pt>
-File: ../figures/./3_tweezijdig.png Graphic file (type png)
-<use ../figures/./3_tweezijdig.png>
-Package pdftex.def Info: ../figures/./3_tweezijdig.png  used on input line 1136.
-(pdftex.def)             Requested size: 325.17949pt x 130.06715pt.
-
-
-[187
-
- <../figures/./3_tweezijdig.png>]
-<../figures/./3_rechtszijdig.png, id=1688, 1084.05pt x 433.62pt>
-File: ../figures/./3_rechtszijdig.png Graphic file (type png)
-<use ../figures/./3_rechtszijdig.png>
-Package pdftex.def Info: ../figures/./3_rechtszijdig.png  used on input line 1136.
-(pdftex.def)             Requested size: 325.17949pt x 130.06715pt.
-
-
-[188
-
- <../figures/./3_rechtszijdig.png>]
-
-[189
-
-]
-<../figures/./3_linkszijdig_P.png, id=1706, 1084.05pt x 433.62pt>
-File: ../figures/./3_linkszijdig_P.png Graphic file (type png)
-<use ../figures/./3_linkszijdig_P.png>
-Package pdftex.def Info: ../figures/./3_linkszijdig_P.png  used on input line 1163.
-(pdftex.def)             Requested size: 325.17949pt x 130.06715pt.
-
-
-[190
-
- <../figures/./3_linkszijdig_P.png>]
-<../figures/./3_tweezijdig_P.png, id=1715, 1084.05pt x 433.62pt>
-File: ../figures/./3_tweezijdig_P.png Graphic file (type png)
-<use ../figures/./3_tweezijdig_P.png>
-Package pdftex.def Info: ../figures/./3_tweezijdig_P.png  used on input line 1163.
-(pdftex.def)             Requested size: 325.17949pt x 130.06715pt.
-
-
-[191
-
- <../figures/./3_tweezijdig_P.png>]
-<../figures/./3_rechtszijdig_P.png, id=1724, 1084.05pt x 433.62pt>
-File: ../figures/./3_rechtszijdig_P.png Graphic file (type png)
-<use ../figures/./3_rechtszijdig_P.png>
-Package pdftex.def Info: ../figures/./3_rechtszijdig_P.png  used on input line 1163.
-(pdftex.def)             Requested size: 325.17949pt x 130.06715pt.
-
-
-[192
-
- <../figures/./3_rechtszijdig_P.png>]
-
-[193
-
-]
-
-[194
-
-]
-
-[195
-
-]
-
-[196
-
-]
-
-[197
-
-]
-
-[198
-
-]
-
-[199
-
-]
-
-[200
-
-]
-
-[201
-
-]
-
-[202
-
-]
-
-[203
-
-]
-
-[204
-
-]
-
-[205
-
-]
-Overfull \hbox (18.88417pt too wide) in paragraph at lines 1261--1261
- [] 
- []
-
-
-Overfull \vbox (2.08351pt too high) detected at line 1261
- []
-
-
-
-[206
-
-]
-Overfull \hbox (18.88417pt too wide) in paragraph at lines 1261--1261
- [] 
- []
-
-
-Overfull \vbox (2.08351pt too high) detected at line 1261
- []
-
-
-
-[207
-
-]
-
-[208
-
-] (main.toc)
-
-[209
-
-]
-Overfull \vbox (18.39491pt too high) detected at line 1302
- []
-
-
-
-[210
-
-]
-Overfull \vbox (18.39491pt too high) detected at line 1302
- []
-
-
-
-[211
-
-]
-Overfull \vbox (18.39491pt too high) detected at line 1302
- []
-
-
-
-[212
-
-]
-Overfull \vbox (18.39491pt too high) detected at line 1302
- []
-
-
-
-[213
-
-]
-
-[214
-
-]
-
-[215
-
-]
-
-[216
-
-]
-
-[217
-
-]
-
-[218
-
-]
-
-[219
-
-]
-
-[220
-
-]
-
-[221
-
-]
-
-[222
-
-]
-
-[223
-
-]
-
-[224
-
-]
-
-[225
-
-]
-
-[226
-
-]
-
-[227
-
-]
-
-[228
-
-]
-Overfull \hbox (65.38649pt too wide) detected at line 1381
-[]
- []
-
-
-
-[229
-
-]
-Overfull \vbox (33.31378pt too high) detected at line 1412
- []
-
-
-
-[230
-
-]
-Overfull \vbox (33.31378pt too high) detected at line 1412
- []
-
-
-
-[231
-
-]
-<../figures/3_type_II_error.png, id=2053, 1156.32pt x 650.43pt>
-File: ../figures/3_type_II_error.png Graphic file (type png)
-<use ../figures/3_type_II_error.png>
-Package pdftex.def Info: ../figures/3_type_II_error.png  used on input line 1416.
-(pdftex.def)             Requested size: 342.2953pt x 192.54015pt.
-
-
-[232
-
- <../figures/3_type_II_error.png>] (main.toc)
-
-[233
-
-]
-
-[234
 
 ]
 \tf@nav=\write6
@@ -2725,20 +2396,20 @@ LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4566D90C187D722275B04D2DA5384EBF;1762.
+(rerunfilecheck)             Checksum: 6930776AFA0D6233DCCE790097F37EF9;864.
  ) ) ) 
 Here is how much of TeX's memory you used:
- 60305 strings out of 468133
- 1465303 string characters out of 5430719
- 1954463 words of memory out of 5000000
- 86978 multiletter control sequences out of 15000+600000
- 797716 words of font info for 282 fonts, out of 8000000 for 9000
+ 59977 strings out of 468133
+ 1459671 string characters out of 5430719
+ 1955586 words of memory out of 5000000
+ 86874 multiletter control sequences out of 15000+600000
+ 783377 words of font info for 253 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,17n,123p,1268b,1111s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbo10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb>
-Output written on main.pdf (234 pages, 1468698 bytes).
+ 128i,15n,123p,1268b,1111s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb>
+Output written on main.pdf (152 pages, 1777471 bytes).
 PDF statistics:
- 2283 PDF objects out of 2487 (max. 8388607)
- 478 named destinations out of 1000 (max. 500000)
- 102629 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 1554 PDF objects out of 1728 (max. 8388607)
+ 311 named destinations out of 1000 (max. 500000)
+ 94885 words of extra memory for PDF output out of 106986 (max. 10000000)
 

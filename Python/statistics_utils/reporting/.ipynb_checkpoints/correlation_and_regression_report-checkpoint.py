@@ -17,9 +17,9 @@ def generate_latex_table(X, Y, labels):
         \\begin{{center}}
             \\begin{{tabular}}{alignment_chars}
                 \\toprule
-                    \\textbf{{{xlabel}}} {" ".join([f"& ${x}$" for x in X])} \\
+                    \\textbf{{{xlabel}}} {" ".join([f"& ${x}$" for x in X])} \\\\
                 \\midrule
-                    \\textbf{{{ylabel}}} {" ".join([f"& ${y}$" for y in Y])} \\
+                    \\textbf{{{ylabel}}} {" ".join([f"& ${y}$" for y in Y])} \\\\
                 \\bottomrule
             \\end{{tabular}}
         \\end{{center}}

@@ -1,23 +1,1207 @@
+% Placeholder voor een plaatje: #1 = bestandsnaam, #2 = wat er op moet komen.
+% Vervang de aanroep door \includegraphics[width=0.9\textwidth]{#1} zodra het plaatje er is.
+\newcommand{\plaatje}[2]{%
+    \begin{center}
+        \fbox{\parbox[c][0.5\textheight][c]{0.92\textwidth}{\centering\footnotesize
+            {\color{highlightcolor}\textbf{PLAATJE:} \texttt{\detokenize{#1}}}\\[1.5ex] #2}}
+    \end{center}}
+
 \title[P\&S 2026/2027]{Probability \& Statistics (Premaster MTPS)}
-\subtitle[College 4]{College 4}  
+\subtitle[College 4]{College 4: hypothesetoetsen, correlatie en regressie}  
 \author{Dr. ir. D.A.M.P. Blom}
 \institute[NLDA]{Nederlandse Defensie Academie}
 \date{27 november 2026}
+
 \begin{document}
 
-\begin{frame}
-    \maketitle
-    \begin{center}
-        \includegraphics[width=3cm]{1_marine}
-        \includegraphics[width=3cm]{1_luchtmacht}
-        \includegraphics[width=3cm]{1_landmacht}
-    \end{center}
-\end{frame}
+    \AtBeginSection[]{
+        \frame<beamer>{
+            \frametitle{Inhoud}
 
-%------------------------------------------------%	
+            \tableofcontents[currentsection, currentsubsection]
+        }
+    }
 
-\begin{frame}
+    \begin{frame}
+        \maketitle
+    \end{frame}
 
-\end{frame}
 
+    %------------------------------------------------%	
+
+    \begin{frame}{Agenda}
+        \begin{itemize}
+            \item 9.20 - 10.15 uur: recap, minimale $n$ voor beperkte type-II fout $\beta$
+            \item 10.30 - 11.15 uur: chi-kwadraat goodness-of-fit toets
+            \item 11.30 - 12.15 uur: correlatie
+            \item 13.00 - 13.45 uur: enkelvoudige lineaire regressie
+            \item 14.00 - 16.30 uur: oud tentamen bespreken
+        \end{itemize}
+        \vfill
+        \textbf{Dit komt ruwweg overeen met de stof van learning tasks 17 t/m 20.}
+    \end{frame}
+
+%==================================================================
+\section{Recap vorige les}
+%==================================================================
+
+    \begin{frame}{Kansrekening versus statistiek}
+        \begin{center}
+            \includegraphics{../tikz/3_prob_vs_stat.pdf}
+        \end{center}
+        \vfill
+        \begin{itemize}
+            \item \textbf{Kansrekening:} het model is bekend, wat zien we in de data?
+            \item \textbf{Statistiek:} de data is bekend, wat kunnen we zeggen over het model?
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Schatters en schattingen}
+        Bij statistische methoden gebruiken we \concept{steekproefdata} om uitspraken te doen / toetsen over 
+        \concept{populatieparameters}.
+        \vfill
+        Dit doen we aan de hand van \concept{schatters} (theoretische steekproef) en \concept{schattingen} (geobserveerde steekproef):
+        \vfill
+        \begin{center}
+            \begin{tabular}{lll}
+                \toprule
+                    \textbf{Parameter} & \textbf{Schatter} (kansvariabele) & \textbf{Schatting} (uitkomst) \\
+                \midrule
+                    $\mu$      & $\overline{X} = \frac{1}{n}\sum_{i=1}^n X_i$ & $\overline{x} = 12.5$ \\
+                    $\sigma^2$ & $S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \overline{X})^2$ & $s^2 = 6$ \\
+                    $p$        & $\hat{P} = \frac{\text{aantal successen}}{n}$ & $\hat{p} \approx 0.3871$ \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+    \end{frame}
+
+    \begin{frame}{Eigenschappen van schatters}
+        Gewenste eigenschappen van een schatter $\hat{\Theta}$ van een onbekende populatieparameter $\theta$ zijn:
+        \begin{itemize}
+            \item \text{Zuiverheid:} de verwachtingswaarde van de schatter is gelijk aan de parameter zelf (hogere precisie):
+            \[ E(\hat{\Theta}) = \theta \qquad (\text{oftewel: Bias}(\hat{\Theta}) = E(\hat{\Theta}) - \theta = 0) \] 
+            \item \textbf{Efficiëntie:} de variantie van een schatter is zo klein mogelijk (hogere betrouwbaarheid):
+            \item \textbf{Lage Mean Squared Error (MSE):} de \enquote{gemiddelde kwadratische fout} is een uitdrukking die zowel bias als variantie meeneemt:
+            \[
+                \operatorname{MSE}(\hat{\Theta}) = E\left((\hat{\Theta} - \theta)^2\right) = \Var{\hat{\Theta}} + \operatorname{Bias}(\hat{\Theta})^2
+            \]
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef}
+        Op een willekeurige dag nemen $50$ militairen deel aan de 12-minutenloop van de Defensie ConditieProef
+        en leggen daarbij gemiddeld $\overline{x}=2418.6$ meter af.
+        Neem aan dat de \concept{populatie}standaardafwijking $\sigma = 75.2$ is.
+        \vfill
+        \begin{itemize}[<+->]\setlength\itemsep{1em}
+            \item Is het \concept{populatie}gemiddelde $\mu$ gelijk aan $2418.6$ meter? 
+            \item \emph{Waarschijnlijk niet, dit is slechts een schatting!
+            Als morgen een nieuwe steekproef van militairen deelneemt aan de 12-minutenloop,
+            zal het steekproefgemiddelde weer net iets anders zijn.}
+        \end{itemize}
+        \vfill
+        \only<3->{
+            \textbf{Wat kunnen we dan wel zeggen over het populatiegemiddelde $\mu$?}
+        }
+    \end{frame}
+
+    \begin{frame}{Intervalschatters voor $\mu$}
+        \textbf{Geval 1 ($\sigma$ is bekend):}\\[1ex]
+        Een $100 \cdot (1-\alpha) \%$-\concept{betrouwbaarheidsinterval} voor $\mu$ is
+        \[
+            \left[\overline{X} - z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}, \quad \overline{X} + z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}}\right]
+        \]
+        \vfill\pause
+        \textbf{Geval 2 ($\sigma$ is niet bekend):}\\[1ex]
+        In dit geval moeten we eerst een steekproefschatter $S$ voor $\sigma$ gebruiken.
+        Een $100 \cdot (1-\alpha) \%$-betrouwbaarheidsinterval voor $\mu$ is
+        \[
+            \left[\overline{X} - t_{n-1,\alpha/2} \cdot \frac{S}{\sqrt{n}}, \quad \overline{X} + t_{n-1,\alpha/2} \cdot \frac{S}{\sqrt{n}}\right]
+        \]
+        \pause\textbf{Merk op:} de grenzen van een betrouwbaarheidsinterval zijn kansvariabelen!
+        Verschillende steekproeven geven verschillende grenzen!
+    \end{frame}
+
+    \begin{frame}{Belangrijke opmerkingen rond betrouwbaarheidsintervallen}
+        \begin{itemize}[<+->]\setlength\itemsep{2em}
+            \item de waarde van een populatieparameter (zoals $\mu$) is onbekend, maar staat wel vast.
+            \begin{itemize}
+                \item {\color{red} NIET:} met \SI{95}{\percent} kans ligt de echte waarde van $\mu$ tussen $2387.1058$ en $2412.8942$ meter.
+                \item {\color{highlightcolor} WEL:} wanneer je herhaaldelijk steekproeven trekt, zal de echte waarde van $\mu$ in \SI{95}{\percent} van de berekende intervallen liggen.
+            \end{itemize} 
+            \item De breedte van een betrouwbaarheidsinterval is afhankelijk van drie dingen:
+            \begin{itemize}
+                \item Grotere betrouwbaarheid $1-\alpha$ $\Rightarrow$ breder interval
+                \item Grotere standaardafwijking $\sigma$ $\Rightarrow$ breder interval
+                \item Grotere steekproefgrootte $n$ $\Rightarrow$ smaller interval
+            \end{itemize}
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Van schatten naar toetsen}
+        De commandant beweert dat de gemiddelde afstand die militairen in de 12-minutenloop van de Defensie ConditieProef afleggen \emph{hoger} is dan de norm van $2400$ meter.
+        Op een willekeurige dag nemen $64$ militairen deel en leggen daarbij gemiddeld $\overline{x}=2418.6$ meter af.
+        Neem aan dat de \concept{populatie}standaardafwijking $\sigma = 75.2$ is.
+        \vfill
+        \begin{itemize}[<+->]\setlength\itemsep{1em}
+            \item Is dit verschil met $2400$ meter toeval, of kunnen we echt zeggen dat het populatiegemiddelde $\mu > 2400$?
+            \item Met een \concept{betrouwbaarheidsinterval} kun je de waarde van $\mu$ \emph{schatten}.
+            \item Met een \concept{hypothesetoets} kun je een bewering over $\mu$ \emph{toetsen}.
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef ($\sigma$ bekend)}
+        Op een willekeurige dag nemen $64$ militairen deel aan de 12-minutenloop van de Defensie ConditieProef
+        en leggen daarbij gemiddeld $\overline{x}=2418.6$ meter af.
+        Neem aan dat de \concept{populatie}standaardafwijking $\sigma = 75.2$ is.
+        \vfill
+        \textbf{Toets bij $\alpha = 0.05$ of het gemiddelde hoger is dan de norm van $2400$ meter.}
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef ($\sigma$ bekend)}
+        \textbf{Stap 1: formuleer $H_0$ en $H_1$}
+
+        De uitspraak die we willen toetsen is of $\mu > 2400$, dus
+        \[
+            H_0: \mu \leq 2400 \text{ versus } H_1: \mu > 2400
+        \]
+        \vfill\pause
+        \textbf{Stap 2: kies het significantieniveau}
+
+        Het significantieniveau is in de vraag gegeven: $\alpha = 0.05$.
+        \vfill\pause
+        \textbf{Stap 3: verzamel steekproefgegevens voor de toetsingsgrootheid.}
+
+        Ook de steekproefgegevens zijn in de vraag gegeven: $n = 64$ en $\overline{x} = 2418.6$.
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef ($\sigma$ bekend)}
+        \textbf{Stap 4: bereken de toetsingsgrootheid.}
+
+        Aangezien $\sigma$ bekend is, is de toetsingsgrootheid
+        \[
+            Z = \frac{\overline{X} - \mu_0}{\sigma / \sqrt{n}} \sim N(0,1)
+        \]
+        Voor deze specifieke steekproef is de geobserveerde toetsingsgrootheid 
+        \[
+            z = \frac{\overline{x} - \mu_0}{\sigma / \sqrt{n}} = \frac{2418.6 - 2400}{75.2 / \sqrt{64}} \approx 1.9787.
+        \]
+        \textbf{Stap 5: bepaal de toetsuitslag (met het kritieke gebied)}
+
+        Het kritieke gebied ($\alpha = 0.05$, rechtszijdige $z$-toets) is van de vorm $Z = [C_R, \infty)$, waarbij:
+        \begin{align*}
+            C_R &= \invnorm(\opp=1-\alpha = 0.95, \mu=0, \sigma=1) \approx 1.6449.
+        \end{align*}
+        De toetsingsgrootheid $z \approx 1.9787$ ligt in het kritieke gebied, dus we verwerpen $H_0$.
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef ($\sigma$ bekend)}
+        \textbf{Stap 5: bepaal de toetsuitslag (met de $p$-waarde)}
+
+        De $p$-waarde behorende bij de toetsingsgrootheid $z \approx 1.9787$ berekenen we als volgt:
+        \begin{align*}
+            P(Z \geq 1.9787)    &= \normalcdf(\lb=1.9787, \ub=\GRinfinity, \mu=0, \sigma=1) \\
+                                &\approx 0.0239.
+        \end{align*}
+
+        Aangezien $p < \alpha = 0.05$, verwerpen we $H_0$.
+        \vfill\pause
+        \textbf{Stap 6: vertaal de toetsuitslag naar de originele probleemcontext.}
+
+        Er is op basis van deze steekproef voldoende bewijs om aan te nemen dat de gemiddelde afstand $\mu$ die militairen in de 12-minutenloop afleggen 
+        significant hoger is dan $2400$ meter.
+    \end{frame}
+
+    \begin{frame}{Een hypothesetoets in zes stappen}
+        \begin{enumerate}[<+->]\setlength\itemsep{1em}
+            \item Formuleer $H_0$ en $H_1$.
+            \item Kies het significantieniveau $\alpha$.
+            \item Verzamel steekproefgegevens voor de toetsingsgrootheid.
+            \item Bereken de toetsingsgrootheid.
+            \item Bepaal de toetsuitslag met het kritieke gebied of de $p$-waarde (verwerp $H_0$ of niet).
+            \item Vertaal de toetsuitslag naar de originele probleemcontext.
+        \end{enumerate}
+    \end{frame}
+
+%==================================================================
+\section{Type-II fouten}
+%==================================================================
+
+    \begin{frame}{Fouten bij toetsen}
+        \begin{center}
+            \renewcommand{\arraystretch}{1.5}
+            \begin{tabular}{m{0.05\textwidth} m{0.25\textwidth} m{0.25\textwidth} m{0.25\textwidth}}
+                & \multicolumn{3}{c}{Waarheid}\\
+                \toprule
+                                               & & \textbf{$H_0$ is waar} & \textbf{$H_1$ is waar} \\
+                \cmidrule{2-4}
+                    \multirow{2}{*}{\rotatebox{90}{Toetsuitslag}} & \textbf{Verwerp $H_0$}      & \cellcolor{red}Type-I fout \newline (kans $\alpha$) & \cellcolor{highlightcolor}CORRECT \newline (kans $1-\beta$) \\
+                    & \textbf{Verwerp $H_0$ niet}  & \cellcolor{highlightcolor}CORRECT \newline (kans $1-\alpha$) & \cellcolor{red}Type-II fout \newline (kans $\beta$) \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+        \vfill\pause
+        \begin{itemize}[<+->]\setlength\itemsep{1em}
+            \item $\alpha$ is de kans op een type-I fout (onterecht verwerpen van $H_0$).
+            \item Een kleinere $\alpha$ betekent dat je vaker $H_0$ onterecht NIET verwerpt (grotere $\beta$).
+            \item Met een grotere steekproef kun je zowel $\alpha$ als $\beta$ klein krijgen.
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Hoe bereken je de kans $\beta$ op een type-II fout}
+        Op een willekeurige dag nemen $64$ militairen deel aan de 12-minutenloop van de Defensie ConditieProef
+        en leggen daarbij gemiddeld $\overline{x}=2418.6$ meter af.
+        Neem aan dat de \concept{populatie}standaardafwijking $\sigma = 75.2$ is.
+        \vfill
+        We voeren een rechtszijdige toets uit met $H_0: \mu \leq 2400$ versus $H_1: \mu > 2400$.
+
+        \textbf{Wat is de kans $\beta$ op een type-II fout gegeven het echte gemiddelde $\mu_1=2425$?}
+    \end{frame}
+
+    \begin{frame}{Hoe bereken je de kans $\beta$ op een type-II fout}
+        \begin{itemize}[<+->]\setlength\itemsep{2em}
+            \item Zet het kritieke gebied voor $Z$ om naar het kritieke gebied voor $\overline{X}$: 
+            \begin{itemize}\setlength\itemsep{1em}
+                \item Voor $Z$: $(z_\alpha, \infty) = (1.6449, \infty)$
+                \item Voor $\overline{X}$: $(\mu_0 + z_\alpha \cdot \frac{\sigma}{\sqrt{n}}, \infty) = (2400 + 1.6449 \cdot \frac{75.2}{\sqrt{64}},\infty) = (2415.46, \infty)$.
+            \end{itemize}
+            \item De kans $\beta$ op een type-II fout is de kans dat we $H_0$ onterecht niet verwerpen, oftewel:
+            \begin{align*}
+                \beta   &= P(\overline{X} \text{ niet in het kritieke gebied } \mid \mu = \mu_1=2425) \\
+                        &= P(\overline{X} \leq 2415.46 \mid \mu = \mu_1=2425) \\
+                        &=\normalcdf(\lb=-\GRinfinity, \ub=2415.46, \mu=2425, \sigma=\frac{75.2}{\sqrt{64}}) \\
+                        &\approx 0.1551.
+            \end{align*}
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Demonstratie: type-II fouten bij hypothesetoetsen}
+        \begin{center}
+            \Large https://interactive-hypothesetoets.streamlit.app/
+        \end{center}
+    \end{frame}
+
+    \begin{frame}{Minimale steekproefgrootte $n$ zodat $\beta \leq \beta_0$.}
+        Stel dat we een tweezijdige hypothesetoets $H_0: \mu=\mu_0$ versus $H_1: \mu\neq\mu_0$ bekijken, waarbij de echte $\mu = \mu_1 = \mu_0 + \delta > \mu_0$ (dus $H_1$ is waar).
+        \begin{itemize}
+            \item $\delta$ noemen we dan de \concept{effectgrootte}
+        \end{itemize}
+        \vfill
+        \textbf{Hoe groot moeten we de steekproefgrootte $n$ kiezen zodat $\beta = P(\text{$H_0$ niet verwerpen} \mid \mu = \mu_0 + \delta) \leq \beta_0$?}
+    \end{frame}
+
+    \begin{frame}{Minimale steekproefgrootte $n$ zodat $\beta \leq \beta_0$.}
+        We kunnen dan $\beta$ als volgt algemeen opschrijven:
+        \begin{align*}
+            \uncover<1->{\beta &= P(\mu_0 - z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \leq \overline{X} \leq \mu_0 + z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \mid \mu = \mu_0 + \delta) \\}
+            \uncover<2->{&= P(-\delta - z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \leq \overline{X} - (\mu_0+\delta) \leq -\delta + z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} \mid \mu = \mu_0 + \delta) \\}
+            \uncover<3->{&= P(\frac{-\delta}{\frac{\sigma}{\sqrt{n}}} - z_{\alpha/2} \leq \frac{\overline{X} - (\mu_0+\delta)}{\frac{\sigma}{\sqrt{n}}} \leq -\frac{\delta}{\frac{\sigma}{\sqrt{n}}} + z_{\alpha/2} \mid \mu = \mu_0 + \delta) \\}
+            \uncover<4->{&= P(\frac{-\delta}{\frac{\sigma}{\sqrt{n}}} - z_{\alpha/2} \leq Z \leq -\frac{\delta}{\frac{\sigma}{\sqrt{n}}} + z_{\alpha/2}) \\}
+            \uncover<5->{&\leq P(Z \leq -\frac{\delta}{\frac{\sigma}{\sqrt{n}}} + z_{\alpha/2}) = P(Z \geq \frac{\delta}{\frac{\sigma}{\sqrt{n}}} - z_{\alpha/2})} \leq \beta_0
+        \end{align*}
+        \only<6->{
+            Hieruit volgt dat
+            \begin{align*}
+                \frac{\delta}{\frac{\sigma}{\sqrt{n}}} - z_{\alpha/2} \geq z_{\beta_0} \qquad\Rightarrow\qquad
+                n \geq \left( \frac{(z_{\alpha/2} + z_{\beta_0}) \cdot \sigma}{\delta} \right)^2
+            \end{align*}
+        }
+    \end{frame}
+
+    \begin{frame}{Minimale steekproefgrootte $n$ zodat $\beta \leq \beta_0$.}
+        We hebben dus de volgende formule voor de steekproefgrootte $n$ bepaald:
+        \begin{align*}
+            n \geq \left( \frac{(z_{\alpha/2} + z_{\beta_0}) \cdot \sigma}{\delta} \right)^2
+        \end{align*}
+        Uit deze formule is op te maken dat
+        \begin{itemize}[<+->]\setlength\itemsep{1em}
+            \item Kleinere $\beta_0$ $\Rightarrow$ grotere $z_{\beta_0}$ $\Rightarrow$ grotere $n$ nodig
+            \item Grotere $\sigma$ $\Rightarrow$ grotere $n$ nodig
+            \item Kleinere effectgrootte $\delta$ $\Rightarrow$ grotere $n$ nodig
+        \end{itemize}
+    \end{frame}
+
+    % \begin{frame}{Visualisatie}
+    %     \plaatje{4_beta_tweezijdig.png}{%
+    %         Twee normale dichtheden voor $\overline{X}$ op dezelfde as, met dezelfde spreiding $\sigma/\sqrt{n}$.
+    %         De linkerkromme (blauw) is gecentreerd op $\mu_0$ (onder $H_0$); de rechterkromme (rood) op $\mu_1=\mu_0+\delta$ (de ware verdeling).
+    %         Verticale stippellijnen bij $C_L$ en $C_R$. In de blauwe kromme zijn de staarten buiten $[C_L,C_R]$ gearceerd (elk $\alpha/2$).
+    %         In de rode kromme is het gebied \emph{tussen} $C_L$ en $C_R$ gearceerd en gelabeld $\beta$.
+    %         Pijl tussen $\mu_0$ en $\mu_1$ met label $\delta$.}
+    % \end{frame}
+
+    \begin{frame}{Eenzijdige toets}
+        Bij een rechtszijdige toets ($H_1: \mu > \mu_0$) krijgen we
+        \begin{align*}
+            \beta &= P(\overline{X} \leq \mu_0 + z_\alpha \cdot \frac{\sigma}{\sqrt{n}} \mid \mu = \mu_0 + \delta) \\
+                  &= P(Z \leq -\frac{\delta}{{\sigma/\sqrt{n}}}+ z_\alpha) \\
+        \end{align*}
+        \vfill
+        Met dezelfde stappen als hiervoor volgt
+        \[
+            n \geq \left(\frac{(z_{\alpha} + z_\beta)\cdot\sigma}{\delta}\right)^2
+        \]
+        \vfill
+        \textbf{Let op:} bij tweezijdig toetsen staat er $z_{\alpha/2}$, bij eenzijdig toetsen $z_\alpha$.
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef}
+        We toetsen $H_0: \mu \leq 2400$ tegen $H_1: \mu > 2400$ met $\alpha = 0.05$ en $\sigma = 75.2$.
+        \vfill
+        \textbf{Hoeveel militairen moeten er minimaal meedoen zodat een werkelijk gemiddelde van $2425$ meter met kans van minstens \SI{90}{\percent} wordt ontdekt?}
+        \pause\vfill
+        {\color{highlightcolor}
+            Het toetsen is eenzijdig, dus $z_\alpha \approx 1.6449$.
+            Verder is $\delta = 25$ en $z_{\beta_0} = z_{0.90} \approx 1.2816$:
+            \begin{align*}
+                n \geq  &\left(\frac{(z_\alpha + z_\beta) \cdot \sigma}{\delta}\right)^2 = \left(\frac{(1.6449 + 1.2816)\cdot 75.2}{25}\right)^2 \approx 77.49 \\
+                        &\Rightarrow n = 78.
+            \end{align*}
+            Ter vergelijking: met $n = 64$ was $\beta \approx 0.1551$, dus een onderscheidend vermogen $1-\beta$ van slechts $\approx \SI{84.5}{\percent}$.
+        }
+    \end{frame}
+
+    \begin{frame}{Stellingen (waar / niet waar)}
+        \only<1,2>{
+            \textbf{Stelling 1:} als we een kleinere kans $\beta$ op een type-II fout willen, hebben we een grotere $n$ nodig.
+        }
+        \only<2>{
+            \vfill
+            {\color{highlightcolor} WAAR: een kleinere $\beta$ geeft een grotere $z_\beta$, en dus een grotere $n$.}
+        }
+        \only<3,4>{
+            \textbf{Stelling 2:} om een effect $\delta$ te ontdekken dat twee keer zo klein is, heb je twee keer zoveel metingen nodig.
+        }
+        \only<4>{
+            \vfill
+            {\color{highlightcolor} NIET WAAR: $n$ is evenredig met $\frac{1}{\delta^2}$, dus je hebt \emph{vier} keer zoveel metingen nodig.}
+        }
+        \only<5,6>{
+            \textbf{Stelling 3:} bij dezelfde $\alpha$, $\beta$, $\sigma$ en $\delta$ heeft een tweezijdige toets een kleinere $n$ nodig dan een eenzijdige toets.
+        }
+        \only<6>{
+            \vfill
+            {\color{highlightcolor} NIET WAAR: $z_{\alpha/2} > z_\alpha$, dus tweezijdig toetsen vraagt een grotere $n$.}
+        }
+    \end{frame}
+
+    % \begin{frame}{Oefening}
+    %     In het DCP-voorbeeld ($\sigma = 75.2$, $H_0: \mu=2400$, $\alpha = 0.05$, werkelijk gemiddelde $2425$, dus $\delta=25$):
+    %     \vfill
+    %     \begin{enumerate}
+    %         \item Hoe groot moet $n$ minimaal zijn bij een eenzijdige toets ($H_1: \mu > 2400$) zodat $\beta \leq 0.05$?
+    %         \item Hoe groot moet $n$ minimaal zijn bij een tweezijdige toets ($H_1: \mu \neq 2400$) zodat $\beta \leq 0.10$?
+    %     \end{enumerate}
+    % \end{frame}
+
+    % \begin{frame}{Uitwerking}
+    %     {\color{highlightcolor}
+    %     \begin{enumerate}
+    %         \item Eenzijdig: $z_\alpha \approx 1.6449$ en $z_\beta = \invnorm(0.95, 0, 1) \approx 1.6449$:
+    %         \[
+    %             n \geq \left(\frac{(1.6449+1.6449)\cdot 75.2}{25}\right)^2 \approx 97.92 \Rightarrow n = 98.
+    %         \]
+    %         \item Tweezijdig: $z_{\alpha/2} \approx 1.9600$ en $z_\beta \approx 1.2816$:
+    %         \[
+    %             n \geq \left(\frac{(1.9600+1.2816)\cdot 75.2}{25}\right)^2 \approx 95.08 \Rightarrow n = 96.
+    %         \]
+    %     \end{enumerate}
+    %     }
+    %     \vfill
+    %     Ter vergelijking: eenzijdig met $\beta \leq 0.10$ gaf $n = 78$. 
+    %     Tweezijdig toetsen en een kleinere $\beta$ kosten allebei extra metingen.
+    % \end{frame}
+
+%==================================================================
+\section{Chi-kwadraat goodness-of-fit toets}
+%==================================================================
+
+    \begin{frame}{Chi-kwadraat goodness-of-fit toetsen}
+        \textbf{Tot nu toe:} toetsen van uitspraken over \emph{parameters} (zoals $\mu$).
+
+        \textbf{Nu:} uitgaande van een kansmodel, passen de waargenomen uitkomst bij het veronderstelde model:
+        \vfill
+        \begin{itemize}[<+->]\setlength\itemsep{1em}
+            \item Volgt het aantal defecten per product een Poissonverdeling?
+            \item Komen aankomsttijden uit een exponentiële verdeling?
+            \item Bestaat onze steekproef van proefpersonen uit een representatieve mix van de samenleving?
+            \item \textbf{Observed ($O_i$):} waargenomen aantal in klasse $i$.
+            \item \textbf{Expected ($E_i$):} verwacht aantal in klasse $i$ onder $H_0$.
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: beveiligingsincidenten bij de Kromhoutkazerne}
+        Gedurende $120$ weken worden telkens de meldingen geteld van pogingen of situaties waarbij iemand onbevoegd het kazerneterrein probeert te betreden (over het hek klimmen, verdachte personen bij een tourniquet, meerijden achter een voertuig, $\ldots$):
+        \vfill
+        $27$ keer is er geen melding van een incident gedaan, $45$ keer één melding, dertig keer twee meldingen, elf keer drie meldingen en zeven keer minstens vier meldingen.
+        \vfill
+        \textbf{Toets (met $\alpha = 0.05$) of het aantal meldingen van incidenten per week een Poissonverdeling volgt.}
+    \end{frame}
+
+    \begin{frame}{Chi-kwadraattoets: stappenplan}
+        \textbf{Stap 1: formuleer $H_0$ en $H_1$}
+
+        De Poissonverdeling heeft één parameter (gemiddelde $\mu$) die we onze data schatten:
+        \[
+            \hat{\mu} = \frac{27 \cdot 0 + 45 \cdot 1 + 30 \cdot 2 + 11 \cdot 3 + 7 \cdot 4}{120} = \frac{166}{120} \approx 1.3833.
+        \]
+        Hieruit kunnen we de hypothesen formuleren:
+        \begin{align*}
+            H_0:    &\text{ de data passen bij een Poissonverdeling met $\mu = 1.3833$, } \\
+            H_1:    &\text{ de data passen NIET bij een Poissonverdeling met $\mu = 1.3833$.}
+        \end{align*}
+        \vfill\pause
+        \textbf{Stap 2: kies het significantieniveau}
+
+        Het significantieniveau is in de vraag gegeven: $\alpha = 0.05$.
+    \end{frame}
+
+    \begin{frame}{Chi-kwadraattoets: stappenplan}
+        \textbf{Stap 3: verzamel steekproefgegevens voor de toetsingsgrootheid.}
+
+        Ook de steekproefgegevens (waargenomen aantallen) zijn in de vraag gegeven. 
+        Op basis van de waargenomen aantallen kunnen we ook de verwachte aantallen berekenen onder $H_0$.
+        {\small
+            \begin{center}
+                \begin{tabular}{ccm{0.45\textwidth}}
+                    \toprule
+                        \textbf{Aantal} & \multirow{2}{*}{\textbf{Observed ($o_i$)}} & \multirow{2}{*}{\textbf{Expected ($e_i$)}} \\
+                        \textbf{meldingen} && \\
+                    \midrule
+                        $0$         & $27$ & $120 \cdot P(X=0) \approx 30.0890$ \\
+                        $1$         & $45$ & $120 \cdot P(X=1) \approx 41.6231$ \\
+                        $2$         & $30$ & $120 \cdot P(X=2) \approx 28.7893$ \\
+                        $3$         & $11$ & $120 \cdot P(X=3) \approx 13.2751$ \\
+                        $\geq 4$    & $7$  & $120 - 30.0890 - \ldots \approx 6.2236$ \\
+                    \bottomrule
+                \end{tabular}
+            \end{center}
+            \emph{Hier gebruiken we dat $P(X = 0) = \poissonpdf(\mu=1.3833, k=0)$, etc..}
+        }
+    \end{frame}
+
+
+    \begin{frame}{Chi-kwadraattoets: stappenplan}
+        \textbf{Stap 4: bereken de toetsingsgrootheid.}
+
+        Het doel is om te toetsen of de data passen bij een kansverdeling:
+        \begin{itemize}[<+->]
+            \item Als $o_i \approx e_i$ voor alle uitkomsten $i$ $\rightarrow$ meer vertrouwen in $H_0$.
+            \item Als $o_i$ en $e_i$ ver uit elkaar liggen $\rightarrow$ minder vertrouwen in $H_0$.
+        \end{itemize}
+        \pause\vfill
+        De toetsingsgrootheid vat dit samen in één gezamenlijke waarde:
+        \begin{align*}
+            X^2 = \sum_{i} \frac{(O_i - E_i)^2}{E_i}.
+        \end{align*}
+        Deze volgt een \concept{chi-kwadraatverdeling} of $\chi^2$-verdeling.
+    \end{frame}
+
+    \begin{frame}{Demonstratie: de chi-kwadraatverdeling}
+        \begin{center}
+            \Large https://interactive-chisq.streamlit.app/
+        \end{center}
+    \end{frame}
+
+    \begin{frame}{Chi-kwadraattoets: stappenplan}
+        \textbf{Stap 4: bereken de toetsingsgrootheid.}
+
+        Het aantal vrijheidsgraden van de toetsingsgrootheid $X^2$ is $\df=k - p - 1$:
+        \begin{itemize}
+            \item $k = \#\text{uitkomsten} = 5$ (namelijk $0$, $1$, $2$, $3$ en $\geq 4$)
+            \item $p = \#\text{geschatte parameters} = 1$ (namelijk gemiddelde $\mu \approx 1.3833$)
+        \end{itemize}
+        \vfill
+        We gaan dus rekenen met een $\chi^2$-verdeling met $\df = 5 - 1 - 1 = 3$ vrijheidsgraden.
+        \vfill
+        \textbf{Geobserveerde toetsingsgrootheid:} 
+        \begin{align*}
+            \chi^2 &= \frac{(27-30.0890)^2}{30.0890} + \ldots + \frac{(7-6.2236)^2}{6.2236} \approx 1.1288.
+        \end{align*}
+    \end{frame}
+
+    \begin{frame}{Chi-kwadraattoets: stappenplan}
+        \textbf{Stap 5: bepaal de toetsuitslag (met het kritieke gebied)}
+
+        Ook bij een chi-kwadraattoets kunnen we het kritieke gebied berekenen, maar dit vergt gebruik van de \enquote{numeric solver} (math$+$C):
+        \begin{itemize}
+            \item Merk op dat chi-kwadraattoetsen \concept{rechtszijdig} zijn!
+        \end{itemize}
+        \begin{align*}
+            E_1 &= \chi^2\text{cdf}(\lb=X, \ub=\GRinfinity, \df=3), \\
+            E_2 &= \alpha = 0.05.
+        \end{align*}\pause
+        Dit geeft een grens $X \approx 7.8147$, oftewel het kritieke gebied is $(7.8147, \infty)$.
+        \vfill
+        De toetsingsgrootheid $\chi^2 \approx 1.1288$ ligt niet in het kritieke gebied, dus we verwerpen $H_0$ niet.
+    \end{frame}
+
+    \begin{frame}{Chi-kwadraattoets: stappenplan}
+        \textbf{Stap 5: bepaal de toetsuitslag (met de $p$-waarde)}
+
+        De $p$-waarde behorende bij de toetsingsgrootheid $\chi^2 \approx 0.5543$ berekenen we als volgt (rechtszijdige toets):
+        \begin{align*}
+            p   &= P(X^2 \geq \chi^2 \approx 1.1288) \\
+                &= \chi^2\textrm{cdf}(\lb=1.1288, \ub=\GRinfinity, \df=3) \\
+                &\approx 0.7701.
+        \end{align*}
+
+        Aangezien $p > \alpha = 0.05$, verwerpen we $H_0$ niet.
+        \vfill\pause
+        \textbf{Stap 6: vertaal de toetsuitslag naar de originele probleemcontext.}
+
+        Er is op basis van deze steekproef onvoldoende bewijs om aan te nemen dat de waargenomen data een significant ander patroon laten zien dan een Poissonverdeling met $\mu=1.3833$.
+    \end{frame}
+
+    \begin{frame}{Illustratie: $p$-waarde van chi-kwadraattoets}
+        \begin{center}
+            \includegraphics[width=0.95\textwidth]{4_chisq_pvalue.png}
+        \end{center}
+    
+    \end{frame}
+
+%     \begin{frame}{De toetsingsgrootheid}
+%         Verdeel de waarnemingen in $k$ klassen en bepaal voor iedere klasse $O_i$ en $E_i$:
+%         \[
+%             \chi^2 = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}.
+%         \]
+%         \vfill\pause
+%         \begin{itemize}[<+->]\setlength\itemsep{1em}
+%             \item Kwadrateren: afwijkingen naar boven en onder tellen allebei mee.
+%             \item Delen door $E_i$: een afwijking van $5$ weegt zwaarder bij $E_i = 5$ dan bij $E_i = 500$.
+%             \item Grote $\chi^2$ $\Rightarrow$ slechte aansluiting op het model $\Rightarrow$ altijd \emph{rechtszijdig}.
+%         \end{itemize}
+%         \vfill\pause
+%         \textbf{Maar uit welke verdeling komt deze $\chi^2$ eigenlijk?}
+%     \end{frame}
+
+%     \begin{frame}{Kritiek gebied bij goodness-of-fit}
+%         \plaatje{4_chikwadraat_kritiek.png}{%
+%             Dichtheid van $\chi^2(\df=1)$ of $\chi^2(\df=3)$ (kies één en benoem in de titel). Rechterstaart vanaf $C$ gearceerd met oppervlakte $\alpha$ en label \enquote{kritiek gebied}.
+%             Markeer $C=\chi^2_{\alpha;\,\df}$ op de $x$-as. Teken een waargenomen waarde $\chi^2$ (verticale lijn) links van $C$ en een tweede rechts van $C$, met labels \enquote{niet verwerpen} en \enquote{verwerpen}.}
+%         \begin{itemize}
+%             \item Onder $H_0$ geldt bij benadering $\chi^2 \sim \chi^2(\df = k - p - 1)$, mits $E_i \geq 5$ voor alle $i$ ($p$ = aantal geschatte parameters).
+%             \item Kritiek gebied: $[C, \infty)$ met $C = \chi^2_{\alpha;\,k-p-1}$, of verwerp $H_0$ als $p\text{-waarde} < \alpha$.
+%         \end{itemize}
+%     \end{frame}
+
+%     \begin{frame}{Voorbeeld 1: Poisson}
+%         Het aantal defecten werd geteld voor $60$ identieke producten:
+%         \begin{center}
+%             \begin{tabular}{lcccc|c}
+%                 \toprule
+%                     Aantal defecten & 0 & 1 & 2 & 3 & Totaal \\
+%                 \midrule
+%                     Observed & 32 & 15 & 9 & 4 & 60 \\
+%                 \bottomrule
+%             \end{tabular}
+%         \end{center}
+%         \vfill
+%         \textbf{Is het aantal defecten per product Poisson verdeeld?}
+%         \vfill\pause
+%         De Poissonverdeling heeft één parameter $\lambda$ die we uit de data schatten:
+%         \[
+%             \hat{\lambda} = \frac{0\cdot 32 + 1\cdot 15 + 2\cdot 9 + 3\cdot 4}{60} = \frac{45}{60} = 0.75.
+%         \]
+%     \end{frame}
+
+%     \begin{frame}{Voorbeeld 1: verwachte aantallen}
+%         Met $N \sim \text{Poisson}(0.75)$ en $60$ producten:
+%         \begin{align*}
+%             E_1 &= 60 \cdot \poissonpdf(\mu=0.75, 0) = 28.34, \\
+%             E_2 &= 60 \cdot \poissonpdf(\mu=0.75, 1) = 21.26, \\
+%             E_3 &= 60 \cdot \poissonpdf(\mu=0.75, 2) = 7.97, \\
+%             E_4 &= 60 \cdot \left(1 - \poissoncdf(\mu=0.75, 2)\right) = 2.43.
+%         \end{align*}
+%         \pause
+%         \vfill
+%         $E_4 < 5$, dus we voegen de laatste twee klassen samen ($N \geq 2$):
+%         \begin{center}
+%             \begin{tabular}{lccc}
+%                 \toprule
+%                     Aantal defecten & 0 & 1 & $\geq 2$ \\
+%                 \midrule
+%                     Observed & 32 & 15 & 13 \\
+%                     Expected & 28.34 & 21.26 & 10.40 \\
+%                 \bottomrule
+%             \end{tabular}
+%         \end{center}
+%     \end{frame}
+
+%     \begin{frame}{Voorbeeld 1: de toets}
+%         {\small
+%         \begin{enumerate}[<+->]\setlength\itemsep{0.6em}
+%             \item $H_0$: $N$ is Poisson verdeeld ($\lambda = 0.75$) versus $H_1$: $N$ is niet Poisson verdeeld.
+%             \item Significantieniveau $\alpha = 0.05$.
+%             \item Steekproefgegevens: zie tabel hiervoor.
+%             \item Toetsingsgrootheid, met $k=3$ klassen en $p=1$ geschatte parameter, dus $\df = 3 - 1 - 1 = 1$:
+%             \[
+%                 \chi^2 = \frac{(32-28.34)^2}{28.34} + \frac{(15-21.26)^2}{21.26} + \frac{(13-10.40)^2}{10.40} \approx 2.97.
+%             \]
+%             \item Kritiek gebied: $C = \chi^2_{0.05;\,1} = 3.84$. Omdat $2.97 < 3.84$ verwerpen we $H_0$ niet. \\
+%             Via de $p$-waarde: $p = \chi^2\mathrm{cdf}(\lb=2.97, \ub=10^{10}, \df=1) \approx 0.0848 > 0.05$.
+%             \item We hebben geen bewijs gevonden dat de aantallen defecten niet Poisson verdeeld zijn.
+%         \end{enumerate}
+%         }
+%     \end{frame}
+
+%     \begin{frame}{Voorbeeld 2: exponentiële verdeling}
+%         Gegeven zijn $25$ tijden tussen twee aankomsten, gesorteerd van klein naar groot:
+%         {\scriptsize
+%         \begin{center}
+%             \begin{tabular}{*{13}{c}}
+%                 0.01 & 0.03 & 0.04 & 0.04 & 0.05 & 0.07 & 0.08 & 0.10 & 0.10 & 0.11 & 0.11 & 0.19 & 0.22 \\
+%                 0.27 & 0.29 & 0.36 & 0.46 & 0.51 & 0.54 & 0.56 & 0.72 & 0.73 & 0.93 & 1.17 & 1.50 &
+%             \end{tabular}
+%         \end{center}
+%         }
+%         \vfill
+%         \textbf{Komen deze metingen uit een exponentiële verdeling?}
+%         \vfill\pause
+%         Werk dit uit met dezelfde $6$ stappen: schat de parameter, kies klassen met $E_i \geq 5$, bepaal $\df$ en toets bij $\alpha = 0.05$.
+%     \end{frame}
+
+% %==================================================================
+% \section{De chikwadraatverdeling}
+% %==================================================================
+
+%     \begin{frame}{Definitie: waar komt $\chi^2$ vandaan?}
+%         Laat $Z_1, Z_2, \ldots, Z_k$ onafhankelijke standaardnormaal verdeelde kansvariabelen zijn. Dan heet
+%         \[
+%             \chi^2 = Z_1^2 + Z_2^2 + \cdots + Z_k^2
+%         \]
+%         een \concept{chikwadraatverdeelde} kansvariabele met $k$ \concept{vrijheidsgraden}. Notatie: $\chi^2 \sim \chi^2(\df=k)$.
+%         \vfill\pause
+%         \textbf{Merk op:}
+%         \begin{itemize}
+%             \item Een som van kwadraten kan nooit negatief zijn: $\chi^2 \geq 0$.
+%             \item Meer vrijheidsgraden betekent meer termen in de som, dus grotere uitkomsten.
+%         \end{itemize}
+%     \end{frame}
+
+%     \begin{frame}{Verwachting en variantie}
+%         Voor $Z \sim N(0,1)$ geldt $E(Z) = 0$ en $\Var{Z} = 1$, dus
+%         \[
+%             E(Z^2) = \Var{Z} + \left(E(Z)\right)^2 = 1.
+%         \]
+%         Met lineariteit van de verwachtingswaarde volgt
+%         \[
+%             E(\chi^2) = E(Z_1^2) + \cdots + E(Z_k^2) = k.
+%         \]
+%         \vfill\pause
+%         Voor de variantie gebruiken we $E(Z^4) = 3$, dus $\Var{Z^2} = E(Z^4) - \left(E(Z^2)\right)^2 = 3 - 1 = 2$. Omdat de $Z_i$ onafhankelijk zijn, tellen de varianties op:
+%         \[
+%             \Var{\chi^2} = 2k.
+%         \]
+%         \vfill
+%         \begin{block}{Samengevat}
+%             $E(\chi^2) = k$ en $\Var{\chi^2} = 2k$.
+%         \end{block}
+%     \end{frame}
+
+%     \begin{frame}{Vorm van de verdeling}
+%         \plaatje{4_chikwadraat_dichtheden.png}{%
+%             Kansdichtheden van $\chi^2(\df=4)$, $\chi^2(\df=8)$ en $\chi^2(\df=16)$ in één figuur ($x$-as van 0 tot 30, $y$-as van 0 tot 0.2).
+%             Drie verschillende kleuren met legenda. Laat zien: scheef naar rechts, alleen positieve waarden, en de top schuift naar rechts en wordt lager en breder naarmate $\df$ groter is.}
+%         \begin{itemize}
+%             \item Hoe groter het aantal vrijheidsgraden, hoe meer de grafiek op die van een normale verdeling lijkt.
+%         \end{itemize}
+%     \end{frame}
+
+%     \begin{frame}{Normale benadering}
+%         Een som van onafhankelijke kansvariabelen: dus volgens de centrale limietstelling geldt voor grote $k$:
+%         \[
+%             \chi^2 \approx N\left(\mu = k, \sigma = \sqrt{2k}\right).
+%         \]
+%         \vfill\pause
+%         \textbf{Maar let op:} de benadering is pas goed voor \emph{heel} grote $k$.
+
+%         Voor $k = 100$ is $P(\chi^2 \geq 124.34) = 0.05$ (exact), terwijl de normale benadering geeft
+%         \[
+%             \normalcdf(\lb=124.34, \ub=10^{10}, \mu=100, \sigma=\sqrt{200}) \approx 0.0426.
+%         \]
+%         \vfill
+%         Gebruik daarom bij toetsen altijd de $\chi^2$-verdeling zelf.
+%     \end{frame}
+
+%     \begin{frame}{Rekenen met de $\chi^2$-verdeling}
+%         \textbf{Tabel IV} geeft de grenswaarde $\chi^2_{\alpha;\,k}$ waarvoor $P(\chi^2 \geq \chi^2_{\alpha;\,k}) = \alpha$ geldt.
+
+%         \textbf{Rekenmachine:} met $\chi^2\mathrm{cdf}$ (2nd-DISTR-8) bereken je $P(a \leq \chi^2 \leq b)$.
+%         \vfill
+%         \begin{itemize}[<+->]\setlength\itemsep{1em}
+%             \item $\df = 5$: $P(\chi^2 \geq 15.09) = 0.01$ \\
+%             $\chi^2\mathrm{cdf}(\lb=15.09, \ub=10^{10}, \df=5) \approx 0.0100$.
+%             \item $\df = 15$: $P(\chi^2 \leq 25.00) = 0.95$ \\
+%             $\chi^2\mathrm{cdf}(\lb=0, \ub=25.00, \df=15) \approx 0.9501$.
+%             \item $\df = 100$: $\chi^2_{0.05;\,100} = 124.34$.
+%         \end{itemize}
+%     \end{frame}
+
+%==================================================================
+\section{Correlatie}
+%==================================================================
+
+    \begin{frame}{Van kansrekening naar statistiek: correlatie}
+        Eerder hebben we correlatie tussen twee kansvariabelen $X$ en $Y$ bestudeerd
+        \[
+            \rho(X, Y) = \frac{\Cov{X}{Y}}{\sqrt{V(X) \cdot V(Y)}} \in [-1, 1].
+        \]
+        \vfill\pause
+        \textbf{Probleem:} hiervoor hebben we de kansverdelingen van $X$ en $Y$ nodig (populatie-eigenschappen!).
+        \vfill\pause
+        We kunnen $\rho$ wel schatten aan de hand van een steekproef van \concept{gepaarde waarnemingen} $(X_1, Y_1), \ldots, (X_n, Y_n)$
+        met de \concept{steekproefcorrelatiecoëfficiënt}.        
+    \end{frame}
+
+    \begin{frame}{Samenhang tussen twee variabelen}
+        Op een willekeurige dag nemen $n = 8$ militairen deel aan de Defensie ConditieProef.
+        Hierbij moeten ze zowel een coopertest uitvoeren en vervolgens zoveel mogelijk pushups tot falen.
+        \vfill
+        {\scriptsize
+            \begin{center}
+                \begin{tabular}{m{0.2\textwidth}|cccccccc}
+                    \toprule
+                        \textbf{Afgelegde afstand \newline coopertest (meter)} & $2185$ & $2270$ & $2315$ & $2390$ & $2468$ & $2534$ & $2612$ & $2746$ \\
+                    \midrule
+                        \textbf{Aantal pushups \newline tot falen} & $23$ & $31$ & $25$ & $29$ & $37$ & $32$ & $41$ & $42$ \\
+                    \bottomrule
+                \end{tabular}
+            \end{center}
+        }
+        \vfill
+        \textbf{Kunnen we iets zeggen over de mate waarin deze twee variabelen (afgelegde afstand en aantal pushups) zich tot elkaar verhouden?}
+    \end{frame}
+
+    \begin{frame}{Spreidingsdiagram (scatter plot)}
+        \begin{center}
+            \includegraphics[width=0.95\textwidth]{4_scatter_plot_1.png}
+        \end{center}
+    \end{frame}
+
+    \begin{frame}{Spreidingsdiagram (scatter plot)}
+        Verdeel het spreidingsdiagram in vier kwadranten (gebaseerd op de steekproefgemiddelden $\overline{x}$ en $\overline{y}$):
+        \begin{center}
+            \includegraphics[width=0.75\textwidth]{4_scatter_plot_2.png}
+        \end{center}
+        Veel datapunten linksonder en rechtsboven $\rightarrow$ $(x_i - \overline{x}) \cdot (y_i - \overline{y}) > 0$.
+    \end{frame}
+
+    \begin{frame}{Covariantie van twee steekproeven}
+        \textbf{Eerder:} covariantie van twee \concept{kansvariabelen} $X$ en $Y$
+        \[
+            \Cov{X}{Y} = E\left[\left(X - E(X)\right) \cdot \left(Y - E(Y)\right)\right]
+        \]\vfill\pause
+        \textbf{Nu:} covariantie van twee \concept{steekproeven} $X$ en $Y$
+        \[
+            S_{XY} = \frac{1}{n-1}\sum_{i=1}^n (X_i - \overline{X}) \cdot (Y_i - \overline{Y})
+        \]\vfill\pause
+        Samen met steekproefstandaardafwijkingen $S_X$ en $S_Y$ geeft dit:
+        \[
+            R(X, Y) = \frac{S_{XY}}{\sqrt{S_X^2 \cdot S_Y^2}}
+        \]
+    \end{frame}
+    \begin{frame}{De steekproefcorrelatiecoëfficiënt $R(X, Y)$}
+        Noteer
+        \begin{align*}
+            \uncover<1->{S_{XY}  &= \frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X})(Y_i - \overline{Y}) = \frac{1}{n-1} \left(n \cdot \overline{XY} - n \cdot \overline{X} \cdot \overline{Y}\right), \\}
+            \uncover<2->{S_X^2 &= \frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X})^2 = \frac{1}{n-1} \left( n \cdot \overline{X^2} - n \cdot \overline{X}^2 \right), \\}
+            \uncover<3->{S_Y^2 &= \frac{1}{n-1} \sum_{i=1}^n (Y_i - \overline{Y})^2 = \frac{1}{n-1} \left( n \cdot \overline{Y^2} - n \cdot \overline{Y}^2 \right).}
+        \end{align*}
+        \vfill
+        \only<4->{
+            Dan is de steekproefschatter voor $\rho$ gelijk aan 
+            \[
+                R(X,Y) = \frac{S_{XY}}{\sqrt{S_{X}^2\cdot S_{Y}^2}} = \frac{\overline{XY} - \overline{X} \cdot \overline{Y}}{\sqrt{\left( \overline{X^2} - \overline{X}^2 \right)\cdot\left(\overline{Y^2} - \overline{Y}^2\right)}}.
+            \]
+        }
+    \end{frame}
+
+    \begin{frame}{Eigenschappen van correlatie}
+        \begin{center}
+            \includegraphics[width=0.95\textwidth]{4_correlation_examples.png}
+        \end{center}
+        \begin{itemize}[<+->]
+            \item $r \approx \pm 1$ betekent dat de punten min of meer op een lijn liggen.
+            \item Sterke correlatie zegt niets over de steilheid van de betreffende lijn.
+            \item $r = 0$ betekent niet per se dat er geen samenhang is (alleen dat deze niet lineair kan zijn).  
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef}
+        Op een willekeurige dag nemen $n = 8$ militairen deel aan de Defensie ConditieProef.
+        Hierbij moeten ze zowel een coopertest uitvoeren en vervolgens zoveel mogelijk pushups tot falen.
+        \vfill
+        {\scriptsize
+            \begin{center}
+                \begin{tabular}{m{0.2\textwidth}|cccccccc}
+                    \toprule
+                        \textbf{Afgelegde afstand \newline coopertest (meter)} & $2185$ & $2270$ & $2315$ & $2390$ & $2468$ & $2534$ & $2612$ & $2746$ \\
+                    \midrule
+                        \textbf{Aantal pushups \newline tot falen} & $23$ & $31$ & $25$ & $29$ & $37$ & $32$ & $41$ & $42$ \\
+                    \bottomrule
+                \end{tabular}
+            \end{center}
+        }
+        \vfill
+        \textbf{Bereken de correlatiecoëfficiënt op basis van de gegeven steekproef van gepaarde waarnemingen.}
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef}
+        We berekenen hier allereerst de steekproefgemiddelden $\overline{x}$, $\overline{y}$, $\overline{xy}$, $\overline{x^2}$ en $\overline{y^2}$:
+        {\scriptsize
+            \begin{center}
+                \begin{tabular}{ccccc}
+                    \toprule
+                        $x$ & $y$ & $xy$ & $x^2$ & $y^2$ \\
+                    \midrule
+                        $2185$ & $23$ & $50255$ & $4774225$ & $529$ \\
+                        $2270$ & $31$ & $70370$ & $5152900$ & $961$ \\
+                        $2315$ & $25$ & $57875$ & $5359225$ & $625$ \\
+                        $2390$ & $29$ & $69310$ & $5712100$ & $841$ \\
+                        $2468$ & $37$ & $91316$ & $6091024$ & $1369$ \\
+                        $2534$ & $32$ & $81088$ & $6421156$ & $1024$ \\
+                        $2612$ & $41$ & $107092$ & $6822544$ & $1681$ \\
+                        $2746$ & $42$ & $115332$ & $7540516$ & $1764$ \\
+                    \midrule
+                        $\overline{x} = 2440$ & $\overline{y} = 32.5$ & $\overline{xy} = 80329.75$ & $\overline{x^2} = 5984211.25$ & $\overline{y^2} = 1099.25$ \\
+                    \bottomrule
+                \end{tabular}
+            \end{center}
+        } 
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: de Defensie ConditieProef}
+        De steekproefgemiddelden zijn als volgt:
+        \begin{align*}
+            \overline{x} = 2440 &\qquad \overline{y} = 32.5 \qquad \overline{xy} = 80329.75 \\
+                                &\qquad \overline{x^2} = 5984211.25 \qquad \overline{y^2} = 1099.25
+        \end{align*}
+        \vfill
+        Invullen in de formule geeft
+        \begin{align*}
+            r(x,y)  &= \frac{ \overline{xy} - \overline{x} \cdot \overline{y} }{ \sqrt{ (\overline{x^2} - \overline{x}^2) \cdot (\overline{y^2} - \overline{y}^2) } }\\
+                    &= \frac{ 80329.75 - 2440 \cdot 32.5 }{ \sqrt{ (5984211.25 - 2440^2) \cdot (1099.25 - 32.5^2) } } \\
+                    &\approx 0.8975.
+        \end{align*}
+        $r >> 0$, dus er is een sterk positieve correlatie tussen afgelegde afstand en aantal pushups
+    \end{frame}
+
+    \begin{frame}{Correlatie is niet hetzelfde als causaliteit}
+        \begin{tabular}{*{2}{m{0.45\textwidth}}}
+            \includegraphics[width=0.45\textwidth]{4_spurious_correlation.png}%
+            & \includegraphics[width=0.45\textwidth]{4_ice_cream_shark_attacks.png} \\
+            \tiny{\url{https://www.tylervigen.com/spurious/correlation/14396_masters-degrees-awarded-in-military-technologies_correlates-with_google-searches-for-why-do-i-have-a-migraine}} & \tiny{\url{https://biostatsquid.com/correlation-does-not-imply-causation/}}
+        \end{tabular}
+        \vfill\pause
+        \textbf{\color{red} Niet:} een hogere ijsverkoop leidt tot meer haaienaanvallen.\pause
+
+        \textbf{\color{highlightcolor} Wel:} er is een derde variabele (\concept{confounder}), namelijk aantal strandgasten.
+    \end{frame}
+
+    \begin{frame}{$t$-toets voor significante populatiecorrelatie $\rho$}
+        We toetsen of de correlatie in de populatie van nul verschilt:
+        \[
+            H_0: \rho = 0 \quad\text{versus}\quad H_1: \rho \neq 0.
+        \]
+
+        Onder aanname van $H_0$ geldt dat de toetsingsgrootheid
+        \[
+            T = \frac{R\sqrt{n-2}}{\sqrt{1-R^2}} \sim t(\df = n-2).
+        \]
+        \vfill\pause
+        \begin{itemize}
+            \item $R$: steekproefcorrelatie
+            \item $n-2$: aantal vrijheidsgraden (we schatten $E(X), E(Y)$ met $\overline{X}, \overline{Y}$)
+            \item $1-R^2$: onverklaarde variantie tussen $X$ en $Y$.
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{$t$-toets voor significante populatiecorrelatie $\rho$}
+        De geobserveerde toetsingsgrootheid (gegeven $r \approx 0.8975$ en $n = 8$) is:
+        \begin{align*}
+            t &= \frac{r \cdot \sqrt{n-2}}{\sqrt{1 - r^2}} = \frac{0.8975 \cdot \sqrt{8-2}}{\sqrt{1 - 0.8975^2}} \approx 4.9849. \\
+        \end{align*}
+    \end{frame}
+
+    \begin{frame}{Toetsuitslag bepalen}
+        \textbf{Methode 1 (kritieke gebied):}\\[1ex]
+        Tweezijdige toets, dus het kritieke gebied gelijk aan
+        \[
+            (-\infty, -t_{n-1,\alpha/2}) \cup  (t_{n-1,\alpha/2}, \infty) = (-\infty, -2.4469) \cup (2.4469, \infty)
+        \]
+        $t \approx 4.9849$ ligt in het kritieke gebied $\rightarrow$ verwerp $H_0$.
+        \vfill\pause
+        \textbf{Methode 2 ($p$-waarde):}\\[1ex]
+        Tweezijdige toets, dus de $p$-waarde is het minimum van
+        \begin{align*}
+            P(T \leq 4.9849) &= \tcdf(\lb=-\GRinfinity, \ub=4.9849, \df=6) \approx 0.9988, \\
+            P(T \geq 4.9849) &= \tcdf(\lb=4.9849, \ub=\GRinfinity, \df=6) \approx 0.0012.
+        \end{align*}
+        $p < \alpha\ (0.0012 < 0.05)$ $\rightarrow$ verwerp $H_0$.
+        \vfill\pause
+        \textbf{Conclusie:} er is dus voldoende reden om aan te nemen dat $\rho \neq 0$
+    \end{frame}
+
+    % \begin{frame}{Notatie voor significantie}
+    %     Als $H_0: \rho = 0$ wordt verworpen noemen we de correlatiecoëfficiënt \concept{significant}. Men noteert dit vaak met sterren:
+    %     \begin{itemize}
+    %         \item $r^{*}$: significant als $0.01 < \alpha \leq 0.05$,
+    %         \item $r^{**}$: significant als $\alpha \leq 0.01$.
+    %     \end{itemize}
+    %     \vfill
+    %     Hier: $r = 0.8975^{**}$.
+    %     \vfill\pause
+    %     \textbf{Rekenmachine:} STAT $\to$ TESTS $\to$ LinRegTTest geeft $r$ \emph{en} de bijbehorende toets.
+    % \end{frame}
+
+    \begin{frame}{Stellingen (waar / niet waar)}
+        \only<1,2>{
+            \textbf{Stelling 1:} als $r = 0$, dan is er geen verband tussen $X$ en $Y$.
+        }
+        \only<2>{
+            \vfill
+            {\color{highlightcolor} NIET WAAR: $r$ meet alleen lineaire verbanden, er kan nog steeds een niet-lineaire samenhang zijn, zoals 
+            $Y = X^2$ (parabool) of $X^2+Y^2=1$ (cirkel).}
+        }
+        \only<3,4>{
+            \textbf{Stelling 2:} omdat $r = 0.8975$ veroorzaakt een grotere afstand bij de coopertest een hoger aantal pushups.
+        }
+        \only<4>{
+            \vfill
+            {\color{highlightcolor} NIET WAAR: correlatie is geen causaliteit. 
+            Een sterk verband zegt niets over de oorzaak.
+            (Een derde variabele, bijv. aantal uur sport per week op hoge intensiteit,
+            zou beide variabelen kunnen verklaren)}
+        }
+        \only<5,6>{
+            \textbf{Stelling 3:} correlatie is gevoelig voor outliers.
+        }
+        \only<6>{
+            \vfill
+            {\color{highlightcolor} WAAR: correlatie wordt berekend aan de hand van steekproefgemiddelden.
+            Aangezien deze gevoelig zijn voor outliers, is de correlatie dat ook.
+            (Voorbeeld: dataset van jaarlijks defensiebudget versus aantal militairen met of zonder de VS)
+            }
+        }
+    \end{frame}
+
+%==================================================================
+\section{Enkelvoudige lineaire regressie}
+%==================================================================
+
+    \begin{frame}{Van correlatie naar regressie}
+        \concept{Correlatie} vertelt \emph{hoe sterk} het lineaire verband tussen $X$ en $Y$ is. 
+        \vfill
+        \concept{Regressie} beschrijft \emph{welk} verband er is, zodat we $Y$ kunnen voorspellen met $X$, of vice versa.
+        \vfill
+        \begin{itemize}[<+->]\setlength\itemsep{1em}
+            \item $X$: de \concept{onafhankelijke} variabele, bv. de afgelegde afstand bij de coopertest.
+            \item $Y$: de \concept{afhankelijke} variabele, bv. het aantal pushups.
+            \item Het bepalen van de functie $f$ zodat $Y \approx f(X)$ heet \concept{regressie}.
+        \end{itemize}
+        \vfill
+        \only<+->{
+            \textbf{Merk op:} voor regressie is een causaal verband niet noodzakelijk!
+        }
+    \end{frame}
+
+    \begin{frame}{Enkelvoudige lineaire regressie}
+        \textbf{Focus:} lineaire regressie met één onafhankelijke variabele $X$ en één afhankelijke variabele $Y$.
+
+        \only<+->{
+            \begin{align*}
+                Y = \beta_0 + \beta_1 X + \varepsilon
+            \end{align*}
+        }
+
+        \begin{itemize}[<+->]
+            \item $Y = \beta_0 + \beta_1 X$: lineair verband tussen $X$ en $Y$ (populatie!)
+            \item $\varepsilon$: storingsterm (aanname: $N(0, \sigma = \text{ ?})$)
+        \end{itemize}
+        \vfill\pause
+        We gaan nu aan de hand van een \concept{steekproef} de waarden van populatieparameters $\beta_0$ en $\beta_1$ schatten.
+    \end{frame}
+
+    \begin{frame}{Welke lijn past het beste?}
+        De keuze voor de beste lijn (blauw of oranje?) is niet per definitie duidelijk.
+        \begin{center}
+            \includegraphics[width=0.9\textwidth]{4_random_lines.png}
+        \end{center}
+    \end{frame}
+
+    \begin{frame}{Methode van de kleinste kwadraten}
+        Op basis van $n$ paren $(x_1,y_1), \ldots, (x_n, y_n)$ schatten we $\beta_0$ en $\beta_1$ met $\hat{\beta}_0$ en $\hat{\beta}_1$. 
+        De geschatte lijn is $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$.
+        Deze minimaliseert de som van de kwadratische afwijkingen:
+        \[
+            L(\beta_0, \beta_1) = \sum_{i=1}^n \left(y_i - \hat{y_i}\right)^2 = \sum_{i=1}^n \left(y_i - (\beta_0 + \beta_1 x_i)\right)^2.
+        \]
+        \vfill
+        \begin{center}
+            \includegraphics[width=0.7\textwidth]{4_least_squares.png}
+        \end{center}
+      
+    \end{frame}
+
+    \begin{frame}{Afleiding: de normaalvergelijkingen}
+        Een noodzakelijke voorwaarde voor een minimum is dat beide partiële afgeleiden nul zijn (denk aan Calculus!):
+        \begin{align*}
+            \frac{\partial L}{\partial \beta_0} &= -2\sum_{i=1}^n (y_i - \beta_0 - \beta_1 x_i) = 0, \\
+            \frac{\partial L}{\partial \beta_1} &= -2\sum_{i=1}^n x_i (y_i - \beta_0 - \beta_1 x_i) = 0.
+        \end{align*}
+        \pause
+        Na herschrijven krijgen we de \concept{normaalvergelijkingen}:
+        \begin{align*}
+            \beta_0 + \beta_1 \overline{x} &= \overline{y}, \tag{1}\\
+            \beta_0 \overline{x} + \beta_1 \overline{x^2} &= \overline{xy}. \tag{2}
+        \end{align*}
+    \end{frame}
+
+    \begin{frame}{De kleinste-kwadratenschatters}
+        \textbf{Normaalvergelijkingen:}
+        \begin{align*}
+            \beta_0 + \beta_1 \overline{x} &= \overline{y}, \tag{1}\\
+            \beta_0 \overline{x} + \beta_1 \overline{x^2} &= \overline{xy}. \tag{2}
+        \end{align*}
+        \vfill\pause
+        Oplossen van de normaalvergelijkingen geeft
+        \begin{align*}
+            \hat{\beta}_1 &= \frac{\overline{xy} - \overline{x} \cdot \overline{y}}{\overline{x^2} - \overline{x}^2}, \\
+            \hat{\beta}_0 &= \overline{y} - \hat{\beta}_1 \overline{x}.
+        \end{align*}
+        \vfill\pause
+        \begin{itemize}[<+->]
+            \item De regressielijn geeft voor een $x$ een schatting voor $E(Y | X = x)$.
+            \item $L(\beta_0, \beta_1)$ is een kwadratische functie, dus $(\hat{\beta}_0, \hat{\beta}_1)$ 
+            is het minimum.
+        \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Voorbeeld: afgelegde afstand coopertest versus aantal pushups}
+        We hebben een steekproef met $n = 8$ gepaarde waarnemingen met:
+        \vfill
+        {\small
+            \begin{tabular}{ccccc}
+                \toprule
+                    $\overline{x} = 2440$ & $\overline{y} = 32.5$ & $\overline{xy} = 80329.75$ & $\overline{x^2} = 5984211.25$ & $\overline{y^2} = 1099.25$ \\
+                \bottomrule
+            \end{tabular}
+        }
+        \vfill\pause
+        De coëfficiënten van de regressielijn zijn als volgt:
+        \begin{align*}
+            \uncover<2->{\hat{\beta}_1 &= \frac{\overline{xy} - \overline{x} \cdot \overline{y}}{\overline{x^2} - (\overline{x})^2} = \frac{80329.75 - 2440 \cdot 32.5000}{5984211.25 - (2440)^2} \approx 0.0336, \\}
+            \uncover<3->{\hat{\beta}_0 &= \overline{y} - \hat{\beta}_1 \cdot \overline{x} = 32.5 - 0.0336 \cdot 2440 \approx -49.5806.}
+        \end{align*}
+        \vfill
+        \only<4->{
+            De geschatte regressielijn is dus
+            \[
+                \hat{y} = -49.5806 + 0.0336 x.
+            \]
+        }     
+    \end{frame}
+
+    \begin{frame}{Illustratie van de regressielijn}
+        \begin{center}
+            \includegraphics[width=0.95\textwidth]{4_regression_line.png}
+        \end{center}
+    \end{frame}
+
+    % \begin{frame}{De variantie van de foutterm}
+    %     Voorspellingen zijn nauwkeuriger als $\sigma^2 = \Var{\varepsilon}$ kleiner is. 
+    %     Een zuivere schatter voor $\sigma^2$ is
+    %     \[
+    %         \hat{\sigma}^2 = \frac{1}{n-2}\sum_{i=1}^n \left(y_i - \hat{y}_i\right)^2 = \frac{S_{yy} - \hat{\beta}_1 S_{xy}}{n-2}.
+    %     \]
+    %     \vfill
+    %     Net als bij $S^2$ (waar we door $n-1$ deelden omdat $\overline{X}$ geschat is), delen we nu door $n-2$ omdat er \emph{twee} parameters ($\beta_0$ en $\beta_1$) zijn geschat.
+    %     \vfill\pause
+    %     \textbf{Voorbeeld:}
+    %     \[
+    %         \hat{\sigma}^2 = \frac{6572.9167 - \hat{\beta}_1\cdot 4187.9167}{10} \approx 233.95, \qquad \hat{\sigma} \approx 15.2955
+    %         \quad\text{(met onafgeronde $\hat{\beta}_1$)}.
+    %     \]
+    %     \vfill
+    %     Het energieverbruik wijkt dus typisch ongeveer $15$ eenheden af van de regressielijn.
+    % \end{frame}
+
+    % \begin{frame}{Determinatiecoëfficiënt}
+    %     De kwadraat van de correlatiecoëfficiënt, $r^2$, heet de \concept{determinatiecoëfficiënt}. Het is het deel van de variatie in $Y$ dat door het lineaire verband met $x$ wordt verklaard.
+    %     \vfill
+    %     \begin{itemize}
+    %         \item Voorbeeld: $r^2 = 0.8025^2 \approx 0.6441$ (in Excel: \enquote{R Square}).
+    %         \item Dus ongeveer \SI{64}{\percent} van de variatie in het energieverbruik wordt verklaard door de buitentemperatuur. De overige \SI{36}{\percent} komt door andere factoren en toeval.
+    %     \end{itemize}
+    % \end{frame}
+
+    % \begin{frame}{Regressie met Excel en de rekenmachine}
+    %     \textbf{Rekenmachine:} STAT $\to$ TESTS $\to$ LinRegTTest (kies bij RegEq de functie $Y_1$) geeft $a = \hat{\beta}_0$, $b = \hat{\beta}_1$, $r$, $r^2$, $s = \hat{\sigma}$ en de toets voor $\rho=0$.
+    %     \vfill
+    %     \textbf{Excel:}
+    %     \begin{itemize}
+    %         \item Los: \texttt{INTERCEPT}, \texttt{SLOPE} en \texttt{CORREL} (Nederlands: \texttt{SNIJPUNT}, \texttt{HELLING}, \texttt{CORRELATIE}).
+    %         \item Alles tegelijk: Data $\to$ Data Analysis $\to$ Regression (add-in \emph{Analysis ToolPak} moet aanstaan).
+    %     \end{itemize}
+    % \end{frame}
+
+    % \begin{frame}{Excel-uitvoer}
+    %     \plaatje{4_excel_regressie.png}{%
+    %         Schermafbeelding van de Excel-uitvoer \enquote{SUMMARY OUTPUT} voor de energiedata.
+    %         Markeer geel: Multiple R ($=r=0.8025$), R Square ($0.6441$) en de coëfficiënten (Intercept $219.3800$, temperature $1.0109$).
+    %         Markeer groen: Standard Error ($15.2955$). Markeer rood: $t$ Stat ($4.2539$) en $P$-value ($0.0017$) van de temperatuurcoëfficiënt.}
+    %     De toets op $\beta_1 = 0$ in de uitvoer geeft bij enkelvoudige regressie dezelfde $t$ en $p$ als de toets op $\rho = 0$.
+    % \end{frame}
+
+    \begin{frame}{Stellingen (waar / niet waar)}
+        \only<1,2>{
+            \textbf{Stelling 1:} de regressielijn loopt altijd door het punt $(\overline{x}, \overline{y})$.
+        }
+        \only<2>{
+            \vfill
+            {
+                \color{highlightcolor} WAAR: dit volgt direct uit $\hat{\beta}_0 = \overline{y} - \hat{\beta}_1\overline{x} \Rightarrow \overline{y} = \hat{\beta}_0 + \hat{\beta}_1\overline{x}$.
+            }
+        }
+        \only<3,4>{
+            \textbf{Stelling 2:} als je $X$ en $Y$ verwisselt, krijg je dezelfde regressielijn (alleen met de assen gewisseld).
+        }
+        \only<4>{
+            \vfill
+            {\color{highlightcolor} NIET WAAR: de kleinste-kwadratenlijn minimaliseert \emph{verticale} afstanden.
+            Regressie van $x$ op $y$ zou \emph{horizontale afstanden} minimaliseren.}
+        }
+        \only<5,6>{
+            \textbf{Stelling 3:} de regressielijn geeft een betrouwbare voorspelling voor iedere mogelijke waarde van $x$.
+        }
+        \only<6>{
+            \vfill
+            {\color{highlightcolor} NIET WAAR: de voorspellende waarde van een regressielijn wordt steeds minder naarmate $x$ verder van het steekproefgemiddelde $\overline{x}$ afligt.
+            Je kunt dus niet zomaar extrapoleren buiten het onderzochte gebied tussen de kleinste en grootste $x$ in de steekproef.}
+        }
+    \end{frame}
+
+    %==================================================================
+    \section{Samenvatting}
+    %==================================================================
+
+    \begin{frame}{Samenvatting}
+        \textbf{Vandaag:}
+        \begin{itemize}
+            \item Steekproefgrootte bij een maximale kans $\beta$ op een type-II fout: 
+            \begin{align*}
+                n &\geq \left(\frac{(z_{\alpha/2}+z_\beta)\sigma}{\delta}\right)^2 \hfill(\text{tweezijdig}),\\
+                n &\geq \left(\frac{(z_{\alpha}+z_\beta)\sigma}{\delta}\right)^2 \hfill(\text{links- / rechtszijdig})
+            \end{align*}
+            \item Chi-kwadraat goodness-of-fit toets
+            \item Steekproefcorrelatie $R(X,Y)$ en $t$-toets voor significante correlatie
+            \item Enkelvoudige lineaire regressie en de kleinstekwadratenmethode
+        \end{itemize}
+
+        \textbf{Nu:}
+        \begin{itemize}
+            \item Tentamenvoorbereiding
+        \end{itemize}
+    \end{frame}
 \end{document}

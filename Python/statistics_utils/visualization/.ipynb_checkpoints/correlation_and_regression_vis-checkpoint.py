@@ -1,12 +1,15 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
+
 from scipy.stats import t
 from sklearn.linear_model import LinearRegression
 
 from statistics_utils.visualization.style import (
     apply_plot_style,
-    style_axis_arrows,
+    style_axis_clean,
     PRIMARY_PLOT_COLOR,
+    SECONDARY_PLOT_COLOR,
     ACCEPTABLE_COLOR,
     CRITICAL_COLOR,
     OPACITY
@@ -32,7 +35,11 @@ def add_midpoint_lines_and_quadrants(mean_X, mean_Y):
         (p * mean_X + (1 - p) * right, q * mean_Y + (1 - q) * bottom, "> 0", "< 0"),
     ]
     for x, y, dx, dy in quadrant_labels:
-        plt.text(x, y, f"$x_i - \\overline{{x}} {dx}$\\n$y_i - \\overline{{y}} {dy}$", ha="center", va="center")
+        label = f"""
+$x_i - \\overline{{x}} {dx}$
+$y_i - \\overline{{y}} {dy}$
+        """
+        plt.text(x, y, label, ha="center", va="center")
 
     plt.text(mean_X + 0.03 * (right - mean_X), bottom + 0.03 * (top - bottom), f"$\\overline{{x}}$", color=SECONDARY_PLOT_COLOR, ha="left", va="center")
     plt.text(left + 0.03 * (right - left), mean_Y + 0.03 * (top - mean_Y), f"$\\overline{{y}}$", color=SECONDARY_PLOT_COLOR, ha="center", va="bottom")
@@ -49,10 +56,22 @@ def fit_regression_and_plot_line(X, Y):
 
     return model, x_vals.ravel(), y_hat
 
+def add_random_lines(X, Y):
+    model = LinearRegression()
+    model.fit(X, Y)
+    m, b = model.coef_[0], model.intercept_
+    x_vals = np.linspace(np.min(X), np.max(X), 200).reshape(-1, 1)
+
+    for i in range(2):
+        a = 0.01
+        ran = np.random.uniform(-a, a, 1)
+        y_hat = (1+ran) * m * x_vals + (1-ran) * b
+        plt.plot(x_vals, y_hat)    
+
 def plot_residuals(X, Y, model):
     for i, (xi, yi) in enumerate(zip(X[:, 0], Y)):
         y_pred = model.predict([[xi]])[0]
-        label = "Afstanden: $e_i = y_i - (a + b \\cdot x_i)$" if i == 0 else None
+        label = f"Afstanden: $e_i = y_i - (\\hat{{\\beta}}_0 + \\hat{{\\beta}}_1 \\cdot x_i)$" if i == 0 else None
         plt.plot([xi, xi], [yi, y_pred], linestyle="--", color=PRIMARY_PLOT_COLOR, alpha=0.6, label=label)
     
 def plot_y0(x_0, model):
@@ -101,7 +120,7 @@ def plot_intervals(X, Y, x_vals, y_hat, model, x_0, plot_prediction_interval, pl
 
 def plot_linear_regression(
     X, Y, labels, x_0=None,
-    plot_midpoint_lines=False, plot_least_squares=False, plot_regression_line=False, 
+    plot_midpoint_lines=False, plot_random_lines=False, plot_least_squares=False, plot_regression_line=False, 
     plot_point_estimate=False, plot_prediction_interval=False, plot_confidence_interval=False,
     filename="test.png"
 ):
@@ -116,6 +135,9 @@ def plot_linear_regression(
     
     ax.set_xlabel(labels["X"])
     ax.set_ylabel(labels["Y"])
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
+
 
     tooth_height = 0.01
     tooth_width  = 0.015
@@ -127,6 +149,9 @@ def plot_linear_regression(
 
     if plot_midpoint_lines:
         add_midpoint_lines_and_quadrants(mean_X, mean_Y)
+
+    if plot_random_lines:
+        add_random_lines(X_arr, Y_arr) 
               
     if plot_regression_line:
         model, x_vals, y_hat = fit_regression_and_plot_line(X_arr, Y_arr)
