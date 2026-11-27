@@ -35,11 +35,11 @@
     }
 
     \ensolution{
-        We start by generating a table based on the data, the sample sums and means can then be used to calculate the least-squares estimated $\hat{\beta}_0$ and $\hat{\beta}_{1}$:
+        We start by generating a table based on the data, the sample means can then be used to calculate the least-squares estimates $\hat{\beta}_0$ and $\hat{\beta}_{1}$:
         \begin{center}
             \begin{tabular}{ccccc}
             	\toprule
-            		$X$ & $Y$ & $XY$ & $X^2$ & $Y^2$ \\
+            		$x$ & $y$ & $xy$ & $x^2$ & $y^2$ \\
             	\midrule
             		$5$ & $4.2$ & $21.0$ & $25$ & $17.64$ \\ 
             		$6$ & $4.8$ & $28.8$ & $36$ & $23.04$ \\ 
@@ -52,23 +52,21 @@
             		$13$ & $7.2$ & $93.6$ & $169$ & $51.84$ \\ 
             		$14$ & $7.4$ & $103.6$ & $196$ & $54.76$ \\ 
             	\midrule
-            		$\sum X = 95$ & $\sum Y = 59.4$ & $\sum XY = 593.5$ & $\sum X^2 = 985$ & $\sum Y^2 = 363.32$ \\ 
-            		$\overline{X} = 9.5$ & $\overline{Y} = 5.94$ & $\overline{XY} = 59.35$ & $\overline{X^2} = 98.5$ & $\overline{Y^2} = 36.332$ \rubric{3} \\ 
+            		$\overline{x} = 9.5$ & $\overline{y} = 5.94$ & $\overline{xy} = 59.35$ & $\overline{x^2} = 98.5$ & $\overline{y^2} = 36.332$ \rubric{3} \\ 
             	\bottomrule
             \end{tabular}
         \end{center}
-        
-        
+                
         Using the standard formulas for the least-squares estimates, we get
         \begin{align*}
             \hat{\beta}_1 &= \frac{\overline{xy} - \overline{x} \cdot \overline{y}}{\overline{x^2} - (\overline{x})^2} \\
               &= \frac{59.3500 - 9.5000 \cdot 5.9400}{98.5000 - (9.5000)^2} \\
-              &= \frac{2.9200}{8.2500} \approx 0.3539 \rubric{2} \\
+              &= \frac{2.9200}{8.2500} \approx 0.3539, \rubric{2} \\
             \hat{\beta}_0 &= \overline{y} - \hat{\beta}_1 \cdot \overline{x} \\
               &= 5.9400 - 0.3539 \cdot 9.5000 \\
               &\approx 2.5776. \rubric{2}
         \end{align*}        
-        The equation of the regression line is thus equal to $Y = 2.5776 + 0.3539X$. \points{1}
+        The equation of the regression line is thus equal to $Y = 2.5776 + 0.3539X$. \rubric{1}
     }
     
     \subquestion{3}{
@@ -89,11 +87,12 @@
     \ensolution{
         The correlation coefficient $r(x,y)$ can be computed as follows:
         \begin{align*}
-            r(x,y) = \frac{\Cov{x}{y}}{\sqrt{s_{X}^2\cdot s_{Y}^2}} &= \frac{\sum_{i=1}^n x_iy_i - n \cdot \overline{x} \cdot \overline{y}}{\sqrt{(\sum_{i=1}^n x_{i}^2 - n \cdot \overline{x}^2) \cdot (\sum_{i=1}^n y_{i}^2 - n \cdot \overline{y}^2)}}   \\
-            &= \frac{593.5 - 10 \cdot 9.5 \cdot 5.94}{\sqrt{(985 - 10 \cdot 9.5^2) \cdot (363.32 - 10 \cdot 5.94^2)}} \\
-            &\approx 0.9929 \rubric{3}
+            r(x,y) = \frac{s_{XY}}{\sqrt{s_{X}^2\cdot s_{Y}^2}} &= \frac{\overline{xy} - \overline{x} \cdot \overline{y}}{\sqrt{(\overline{X^2} - \overline{x}^2)
+            \cdot (\overline{y^2} - \overline{y}^2)}}   \\
+            &= \frac{59.35 - 9.5 \cdot 5.94}{\sqrt{(98.5 - 9.5^2) \cdot (36.332 - 5.94^2)}} \\
+            &\approx 0.9929. \rubric{3}
         \end{align*}
         
-        The value of the correlation coefficient is very close to 1, which suggests a very strong positive correlation between vehicle weight and deployment time in a combat situation. \rubric{2}
+        The value of the correlation coefficient is very close to $1$, which suggests a very strong positive correlation between vehicle weight and deployment time in a combat situation. \rubric{2}
     }
 \end{enquestion}

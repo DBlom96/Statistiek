@@ -9,19 +9,19 @@
         Construct a \SI{95}{\percent}-confidence interval for the true mean donning time $\mu$. 
         Interpret the result in context.
     }
-    \solution{
+    \ensolution{
         As the true standard deviation $\sigma = 0.4$, we can use the normal distribution to compute the confidence interval. \rubric{1}
         The $z$-value corresponding to a \SI{95}{\percent} confidence level, i.e., $\alpha = 0,05$, is (in case of two-sided confidence intervals) equal to:
         \begin{align*}
-            z_{\alpha/2}   &= \invnorm(\text{area}=1-\alpha/2; \mu=0; \sigma=1) \\
-                &= \invnorm(\text{area}=0.975; \mu=0; \sigma=1) \\
-                &\approx 1,96. \rubric{1}
+            z_{\alpha/2}   &= \invnorm(\opp=1-\alpha/2, \mu=0, \sigma=1) \\
+                &= \invnorm(\opp=0.975, \mu=0, \sigma=1) \\
+                &\approx 1.96. \rubric{1}
         \end{align*}
         The \SI{95}{\percent}-confidence interval is then given by
         \begin{align*}
-            &[\overline{x} - z_{\alpha/2} \cdot \frac{ \sigma }{ \sqrt{ n } }; \overline{x} + z_{\alpha/2} \cdot \frac{ \sigma }{ \sqrt{ n } }] \\
-            &= [6.3 - 1.96 \cdot \frac{ 0.4 }{ \sqrt{ 12 } }; 6.3 + 1.96 \cdot \frac{ 0.4 }{ \sqrt{ 12 } }] \\
-            &= [6.0737; 6.5263]. \rubric{2}
+            &[\overline{x} - z_{\alpha/2} \cdot \frac{ \sigma }{ \sqrt{ n } }, \overline{x} + z_{\alpha/2} \cdot \frac{ \sigma }{ \sqrt{ n } }] \\
+            &= [6.3 - 1.96 \cdot \frac{ 0.4 }{ \sqrt{ 12 } }, 6.3 + 1.96 \cdot \frac{ 0.4 }{ \sqrt{ 12 } }] \\
+            &= [6.0737, 6.5263]. \rubric{2}
         \end{align*}
 
         As the interval does not contain the value $6.0$, with \SI{95}{\percent} confidence we can say that the true average donning time is longer than $6.0$ minutes. \rubric{1}
@@ -30,7 +30,7 @@
     \subquestion{4}{
         What is the minimum sample size required to estimate the true mean donning time $\mu$ within $\pm 0.1$ minutes, with \SI{95}{\percent} confidence?
     }
-    \solution{
+    \ensolution{
         As the population standard deviation $\sigma = 0.4$ is known, we can use the normal distribution to compute the minimum sample size. \rubric{1}
         Furthermore, we know that $\alpha = 0,05$ and the deviation is at most $a = 0,1$.
         The minimum required sample size is then equal to
@@ -44,16 +44,16 @@
     We would like to test if the true mean donning time is indeed up to military standards.
     For that purpose, a hypothesis test needs to be conducted.
     From the following questions onwards, we assume that the \textbf{sample} standard deviation (based on the twelve soldiers) is equal to $0.4$ minutes, and the true standard deviation $\sigma$ is unknown.
-    Use a significance level $\alpha = 0,05$.
+    Use a significance level $\alpha = 0.05$.
     \subquestion{4}{
         State the null and alternative hypothesis of the hypothesis test.
         Explain your choice on the type of hypothesis test (left-sided, two-sided or right-sided).
     }
-    \solution{
+    \ensolution{
         In this hypothesis test, we want to test a claim on the true mean donning time $\mu$.
         The null hypothesis $H_0$ and the alternative hypothesis $H_1$ can be formulated as follows:
         \begin{align*}
-            H_{0}: \mu &\le 6.0 \tag{mean donning time conform military standard} \\ \rubric{2}
+            H_{0}: \mu &\leq 6.0 \tag{mean donning time conform military standard} \\ \rubric{2}
             H_{1}: \mu &> 6.0 \tag{mean donning time violate military standard} \rubric{1}
         \end{align*}
 
@@ -63,7 +63,7 @@
         Perform the hypothesis test and state your conclusion based on the critical region.
     }
 
-    \solution{
+    \ensolution{
         We use the null hypothesis $H_0$ and the alternative hypothesis $H_1$ from the previous subquestion.
         Furthermore, the sample mean $\overline{x} = 6.3$ and $s = 0.4$ are given, as well as the significance level $\alpha=0,05$.
         
@@ -74,12 +74,12 @@
         As $\sigma$ is unknown and $n = 12 < 30$, we need to resort to the $t$-distribution, using the estimation $s = 0.4$. \rubric{1}
         As we have a right-sided test, the corresponding $t$-value is equal to 
         \[
-            t = \invt(opp=1-\alpha; df=n-1) = \invt(opp=0,95; df=11) \approx 1,7959. \rubric{1}
+            t = \invt(\opp=1-\alpha, \df=n-1) = \invt(\opp=0.95, \df=11) \approx 1.7959. \rubric{1}
         \]
         
         The associated boundary value $g$ is then equal to
         \[
-            g = \mu + t \cdot \frac{s}{\sqrt{12}} = 6.0 + 1,7959 \cdot \frac{0.4}{\sqrt{12}} \approx 6.2074. \rubric{2}
+            g = \mu + t \cdot \frac{s}{\sqrt{12}} = 6.0 + 1.7959 \cdot \frac{0.4}{\sqrt{12}} \approx 6.2074. \rubric{2}
         \]
 
         The sample mean $\overline{x} = 6.3$ is larger than this boundary value $g \approx 6.2074$, so $\overline{x}$ lies in the critical region.

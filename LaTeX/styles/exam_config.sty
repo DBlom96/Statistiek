@@ -1,4 +1,6 @@
-\RequirePackage{../../LaTeX/styles/config}
+\RequirePackage{\path/LaTeX/styles/config}
+
+
 
 % Question Environment
 \renewenvironment{question}[2] % #1 = points, #2 = question
@@ -28,20 +30,10 @@
     
     \item[\textbf{\arabic{question}\alph{subquestion} [#1pt]}] {#2}
 }
-{}
+{
 
-% % Solution Toggle (to show/hide solutions)
-% \newif\ifshowanswers
-% % \showanswerstrue % Toggle this to hide / show solutions
-% \showanswersfalse % Toggle this to hide / show solutions
+}
 
-% % Rubric command
-% \newcommand{\rubric}[1]{%
-%   \ifshowanswers%
-%     \marginnote{ \small(#1pt) }
-%     % \marginnote{\small{(#1pt)}}%
-%   \fi%
-% }
 
 \newcommand{\multilinecell}[1]{
     \begin{tabular}{@{}c@{}} #1 \end{tabular}

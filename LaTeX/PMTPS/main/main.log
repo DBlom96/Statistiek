@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.19)  25 NOV 2026 21:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.19)  26 NOV 2026 10:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2381,6 +2381,16 @@ Package pdftex.def Info: ../figures/4_regression_line.png  used on input line 11
 [152
 
 ]
+<../figures/4_evaluatie_calculus_QR.png, id=1399, 459.96844pt x 529.22719pt>
+File: ../figures/4_evaluatie_calculus_QR.png Graphic file (type png)
+<use ../figures/4_evaluatie_calculus_QR.png>
+Package pdftex.def Info: ../figures/4_evaluatie_calculus_QR.png  used on input line 1212.
+(pdftex.def)             Requested size: 189.97093pt x 218.57642pt.
+
+
+[153
+
+ <../figures/4_evaluatie_calculus_QR.png>]
 \tf@nav=\write6
 \openout6 = `main.nav'.
 
@@ -2399,17 +2409,17 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 6930776AFA0D6233DCCE790097F37EF9;864.
  ) ) ) 
 Here is how much of TeX's memory you used:
- 59977 strings out of 468133
- 1459671 string characters out of 5430719
+ 59990 strings out of 468133
+ 1460090 string characters out of 5430719
  1955586 words of memory out of 5000000
- 86874 multiletter control sequences out of 15000+600000
+ 86885 multiletter control sequences out of 15000+600000
  783377 words of font info for 253 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,15n,123p,1268b,1111s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmss8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssi8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso12.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb>
-Output written on main.pdf (152 pages, 1777471 bytes).
+Output written on main.pdf (153 pages, 1794799 bytes).
 PDF statistics:
- 1554 PDF objects out of 1728 (max. 8388607)
- 311 named destinations out of 1000 (max. 500000)
- 94885 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 1566 PDF objects out of 1728 (max. 8388607)
+ 313 named destinations out of 1000 (max. 500000)
+ 94890 words of extra memory for PDF output out of 106986 (max. 10000000)
 

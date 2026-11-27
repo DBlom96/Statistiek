@@ -26,9 +26,9 @@
         Which values for the parameters $n$ and $p$ should we use for our hypothesis test.
         Explain your answer.    
     }
-    \solution{
+    \ensolution{
         Notice that in each trial, the radar attempts to detect $4$ drones, so the value of $n = 4$. \rubric{1}
-        Furthermore, the radar has a \SI{70}{\percent} success rate, so the binomial success probability $p = 0,7$. \rubric{1}
+        Furthermore, the radar has a \SI{70}{\percent} success rate, so the binomial success probability $p = 0.7$. \rubric{1}
 
         {\itshape Note: the value of $n$ is NOT equal to $1000$. This number only indicates how many times a binomial random variable is being observed!}
     }
@@ -37,13 +37,13 @@
         State the null hypothesis $H_0$ and the alternative hypothesis $H_1$ of the hypothesis test.
         What does rejecting $H_0$ tell us about the distribution of the number of detected drones?
     }
-    \solution{
+    \ensolution{
         The null hypothesis $H_0$ and the alternative hypothesis $H_1$ of this test can be formulated as follows:
         \begin{align*}
             H_0&: \text{The number of detected drones follows a binomial distribution} \\
-            &\qquad \qquad \text{with $n=4$ and $p=0,7$.} \rubric{1} \\
+            &\qquad \qquad \text{with $n=4$ and $p=0.7$.} \rubric{1} \\
             H_1&: \text{The number of detected drones does not follow a binomial distribution} \\
-            &\qquad \qquad \text{with $n=4$ and $p=0,7$.} \rubric{1}
+            &\qquad \qquad \text{with $n=4$ and $p=0.7$.} \rubric{1}
         \end{align*}
         Rejecting the null hypothesis only tells us that the number of detected drones does not follow this specific distribution. 
         It can still be binomially distributed, but possibly with a different value for the success probability $p$. \rubric{1}
@@ -52,19 +52,19 @@
     \subquestion{3}{
         Calculate the expected frequencies under the null hypothesis $H_0$.
     }
-    \solution{
-        We can evaluate the expected frequencies (under $H_0$) by using the total of $500$ independent trials and the binomial distribution with parameters $n=4$ and $p=0,7$.
+    \ensolution{
+        We can evaluate the expected frequencies (under $H_0$) by using the total of $500$ independent trials and the binomial distribution with parameters $n=4$ and $p=0.7$.
         \begin{center}
             \begin{tabular}{ccc}
                 \toprule
                     \textbf{Number of} & \textbf{Observed} & \textbf{Expected} \\
                     \textbf{detected drones} & \textbf{frequencies} & \textbf{frequencies}\\
                 \midrule
-                    $0$ & $15$  & $1000 \cdot \binompdf(n=4; p=0,7; k=0) \approx 8,1$  \\
-                    $1$ & $105$ & $1000 \cdot \binompdf(n=4; p=0,7; k=1) \approx 75,6$ \\
-                    $2$ & $290$ & $1000 \cdot \binompdf(n=4; p=0,7; k=2) \approx 264,6$ \\
-                    $3$ & $360$ & $1000 \cdot \binompdf(n=4; p=0,7; k=3) \approx 411,6$\\
-                    $4$ & $230$ & $1000 \cdot \binompdf(n=4; p=0,7; k=4) \approx 240,1$ \\
+                    $0$ & $15$  & $1000 \cdot \binompdf(n=4, p=0.7, k=0) \approx 8.1$  \\
+                    $1$ & $105$ & $1000 \cdot \binompdf(n=4, p=0.7, k=1) \approx 75.6$ \\
+                    $2$ & $290$ & $1000 \cdot \binompdf(n=4, p=0.7, k=2) \approx 264.6$ \\
+                    $3$ & $360$ & $1000 \cdot \binompdf(n=4, p=0.7, k=3) \approx 411.6$\\
+                    $4$ & $230$ & $1000 \cdot \binompdf(n=4, p=0.7, k=4) \approx 240.1$ \\
                 \midrule
                     \textbf{Total:} & $1000$ & $1000$  \\ 
                 \bottomrule
@@ -73,9 +73,9 @@
     }
 
     \subquestion{9}{
-        Perform the hypothesis test at a significance level $\alpha = 0,05$ by computing the $p$-value.
+        Perform the hypothesis test at a significance level $\alpha = 0.05$ by computing the $p$-value.
     }
-    \solution{
+    \ensolution{
         The test statistic for a chi-square goodness-of-fit test is given by:
 
         \begin{align*}
@@ -84,24 +84,24 @@
         where $O_i$ and $E_i$ are respectively the observed and expected frequencies for value $i = 0, 1, 2, 3, 4$.
         We can use the table of observed and expected frequencies to calculate the observed test statistic
         \begin{align*}
-            \chi^2 &= \frac{(15 - 8,1)^2}{8,1} + \ldots + \frac{(230 - 240,1)^2}{240,1} \\
-                   &\approx 26,643. \rubric{3}
+            \chi^2 &= \frac{(15 - 8.1)^2}{8.1} + \ldots + \frac{(230 - 240.1)^2}{240.1} \\
+                   &\approx 26.643. \rubric{3}
         \end{align*}
     
-        Under the null hypothesis, the test statistic $X^2$ follows a chi-square distribution with $\text{df}= 5 - 1 = 4$ degrees of freedom. \rubric{1}
+        Under the null hypothesis, the test statistic $X^2$ follows a chi-square distribution with $\df= 5 - 1 = 4$ degrees of freedom. \rubric{1}
         Hence, we can calculate the $p$-value as the probability of observing a test statistic larger than $\chi^2$:
         \begin{align*}
-            p = P(\chi^2 > 26,643) &= \chi^2\text{cdf}(\text{lower}=26,643; \text{upper}=10^{99}; \text{df}=4) \\
-                                             &\approx 2,3471 \cdot 10^{-5}.  \rubric{2}
+            p = P(\chi^2 > 26.643) &= \chi^2\text{cdf}(\lb=26.643; \ub=\GRinfinity, \df=4) \\
+                                             &\approx 2.3471 \cdot 10^{-5}.  \rubric{2}
         \end{align*}
         As the $p$-value is (much) smaller than the significance level $\alpha$, we reject the null hypothesis.
-        There is ample evidence that the number of detected drones does not follow a binomial distribution with $n=4$ and $p=0,8$. \rubric{2}
+        There is ample evidence that the number of detected drones does not follow a binomial distribution with $n=4$ and $p=0.8$. \rubric{2}
     }
 
     \subquestion{3}{
         Interpret the result of the hypothesis test using data from the tables of observed and expected frequencies.
     }
-    \solution{
+    \ensolution{
         If we consider the table of observed and expected frequencies, we see that the observed frequencies are higher than expected for $0$, $1$ or $2$ detected drones, and lower than expected for $3$ or $4$ detected drones. \rubric{2}
         It is therefore likely that the success probability of the radar is smaller than what the manufacturer claims it to be. \rubric{1}
     }

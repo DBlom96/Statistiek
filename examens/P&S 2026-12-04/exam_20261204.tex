@@ -3,6 +3,11 @@
 \usepackage{setspace}
 \usepackage[dutch]{babel}
 
+% Answer visibility toggle
+\newif\ifprintanswers
+% \printanswerstrue % Set to false to hide answers
+\printanswersfalse % Uncomment to hide answers
+
 % Importeer configuratie-instellingen
 \newcommand{\path}{C:/Users/Admin/Documents/GitHub/Statistiek/}
 \RequirePackage{\path/LaTeX/styles/exam_config}
@@ -15,12 +20,6 @@
 
 % FMW-specifiek titelblad voordat het examen begint
 \includepdf[pages=-]{\path/Python/templates/FMW_titelblad_20261204.pdf}
-
-% \title{Tentamen statistiek}
-% \author{Nederlandse Defensie Academie}
-% \date{\today}
-% \maketitle
-
 \includepdf[pages=-]{\path/LaTeX/formulebladen/FormulaSheet_P&S_2026.pdf}
 
 % Include questions from external files
