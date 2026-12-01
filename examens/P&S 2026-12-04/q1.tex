@@ -14,13 +14,11 @@
     \end{align*}
     where $\theta > 0$ is an unknown parameter representing the maximum operational range.
     Suppose now a sample $X_1, X_2, \ldots, X_n$ of $n$ independent components is tested.
-    An analist considers two estimators for the maximal operational range $\theta$:
-    \[  \hat{\Theta}_1 = 2 \overline{X} \qquad \qquad \hat{\Theta}_2 = \max\{X_1, \ldots, X_n\} = X_{(n)} \]
+    An analyst considers two estimators for $\theta$, namely $\hat{\Theta}_1 = 2 \overline{X}$ and $\hat{\Theta}_2 = \max\{X_1, \ldots, X_n\} = X_{(n)}$.
 }
 
     \subquestion{4}{
-        Derive the maximum likelihood estimator (MLE) $\hat{\Theta}_{\textrm{MLE}}$ of $\theta$.
-        Show explicitly the steps of your derivation.
+        Derive the maximum likelihood estimator $\hat{\Theta}_{\textrm{MLE}}$ of $\theta$ and explicitly show your steps.
     }
     \ensolution{
         The likelihood function can be written as follows:
@@ -36,12 +34,14 @@
     }
 
     \subquestion{6}{
-        Show for both suggested estimators whether or not it is an unbiased estimator.
-        You can use the following facts:
+        Show for both $\hat{\Theta}_1$ and $\hat{\Theta}_2$ whether or not it is an unbiased estimator.
+        You can use that:
         \begin{itemize}
-            \item As $X_1, X_2, \ldots, X_n$ is an independent sample, we have $F_{X_{(n)}} = P(X_{(n)} \leq x) = P(X_1\leq x)\cdot P(X_2 \leq x) \cdot \ldots 
-            P(X_n\leq x)$. 
-            \item The expected value of a nonnegative continuous random variable $Y$ can be computed as
+            \item for an independent random sample $X_1, X_2, \ldots, X_n$, the CDF equals
+            \[
+                F_{X_{(n)}} = P(X_{(n)} \leq x) = P(X_1\leq x)\cdot P(X_2 \leq x) \cdot \ldots \cdot P(X_n\leq x).
+            \]
+            \item the expected value of a nonnegative continuous random variable $Y$ is equal to
             \[
                 E(Y) = \int_{0}^{\infty} (1 - F(y)) \dy.
             \]
@@ -51,7 +51,7 @@
         An estimator $\hat{\Theta}$ for a population parameter $\theta$ is \emph{unbiased} whenever it holds that $E(\hat{\Theta}) = \theta$.
         For the first estimator $\hat{\Theta}_1$, we have   
         \begin{align*}
-            E(\hat{\Theta}_1) = E(2\overline{X}) = 2 E(\overline{X}) = 2 \frac{(\theta-0)}{2} = \theta. \rubric{1}
+            E(\hat{\Theta}_1) = E(2\overline{X}) = 2 E(\overline{X}) = 2 \frac{(0+\theta)}{2} = \theta. \rubric{1}
         \end{align*}
         Therefore, the first estimator $\hat{\Theta}_1$ is unbiased.\rubric{1}
 
@@ -71,11 +71,17 @@
         Therefore, the second estimator $\hat{\Theta}_1$ is not unbiased, as it has a bias of $\frac{1}{n+1}\theta$.\rubric{1}
         (\emph{However, we can use this result to say that $\hat{\Theta} = \frac{n+1}{n}X_{(n)}$ is an unbiased estimator.})
     }
-
+    
+    
     \subquestion{7}{
+        \emph{(If you were not able to solve problem (1b), assume both estimators are unbiased.)}
+
         Compute the variance of both suggested estimators.
         Explain with a calculation why the second estimator has the smallest variance.
-        You can use the fact that $E(\overline{X}^2) = \frac{3n+1}{12n}\theta^2$ and $E(X_{(n)}^2) = \frac{n\theta^2}{n+2}$.
+        You can use that
+        \[
+            E(\overline{X}^2) = \frac{3n+1}{12n}\theta^2 \qquad \qquad \text{ and } \qquad \qquad E(X_{(n)}^2) = \frac{n\theta^2}{n+2}
+        \]
     }
     \ensolution{
         To compute the variances of both estimators, we can use the shortcut formula $V(X) = E(X^2) - [E(X)]^2$.\rubric{1}
