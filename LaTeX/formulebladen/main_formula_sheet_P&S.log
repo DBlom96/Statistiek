@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.19)  12 NOV 2026 14:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.8.19)  2 DEC 2026 11:17
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1046,7 +1046,6 @@ Package: marginnote 2018/08/09 1.4b non floating margin notes for LaTeX
 )
 \c@question=\count453
 \c@subquestion=\count454
-\c@tcb@cnt@definition=\count455
 ) (C:/Users/Admin/Documents/GitHub/Statistiek/LaTeX/styles/statistics-macros.sty) (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
 File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
@@ -1063,7 +1062,7 @@ LaTeX Font Info:    Trying to load font information for T1+bch on input line 23.
 File: t1bch.fd 2004/10/18 font definitions for T1/bch.
 ) (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-06-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count456
+\l__color_backend_stack_int=\count455
 ) (main_formula_sheet_P&S.aux
 Package babel Info: 'dutch' activates 'dutch' shorthands.
 (babel)             Reported on input line 9.
@@ -1123,8 +1122,8 @@ LaTeX Font Info:    ... okay on input line 23.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\c@mv@tabular=\count457
-\c@mv@boldtabular=\count458
+\c@mv@tabular=\count456
+\c@mv@boldtabular=\count457
 (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\translations-basic-dictionary-dutch.trsl
 File: translations-basic-dictionary-dutch.trsl (dutch translation file `translations-basic-dictionary')
 )
@@ -1135,16 +1134,16 @@ File: translations-basic-dictionary-english.trsl (english translation file `tran
 Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 23.
  (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count459
+\scratchcounter=\count458
 \scratchdimen=\dimen428
 \scratchbox=\box158
-\nofMPsegments=\count460
-\nofMParguments=\count461
+\nofMPsegments=\count459
+\nofMParguments=\count460
 \everyMPshowfont=\toks63
-\MPscratchCnt=\count462
+\MPscratchCnt=\count461
 \MPscratchDim=\dimen429
-\MPnumerator=\count463
-\makeMPintoPDFobject=\count464
+\MPnumerator=\count462
+\makeMPintoPDFobject=\count463
 \everyMPtoPDFconversion=\toks64
 ) (C:\Users\Admin\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -1154,10 +1153,10 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 \c__nicematrix_shift_Ldots_last_row_dim=\dimen430
 \c__nicematrix_innersep_middle_dim=\dimen431
-\c@tabularnotesi=\count465
-\enitdp@tabularnotes=\count466
-\c@tabularnotes*i=\count467
-\enitdp@tabularnotes*=\count468
+\c@tabularnotesi=\count464
+\enitdp@tabularnotes=\count465
+\c@tabularnotes*i=\count466
+\enitdp@tabularnotes*=\count467
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
@@ -1231,43 +1230,48 @@ Overfull \hbox (12.79413pt too wide) in paragraph at lines 71--102
 <../../LaTeX/figures/linkszijdig.png, id=45, 1084.05pt x 433.62pt>
 File: ../../LaTeX/figures/linkszijdig.png Graphic file (type png)
 <use ../../LaTeX/figures/linkszijdig.png>
-Package pdftex.def Info: ../../LaTeX/figures/linkszijdig.png  used on input line 219.
+Package pdftex.def Info: ../../LaTeX/figures/linkszijdig.png  used on input line 220.
 (pdftex.def)             Requested size: 161.40483pt x 64.55719pt.
 <../../LaTeX/figures/tweezijdig.png, id=47, 1084.05pt x 433.62pt>
 File: ../../LaTeX/figures/tweezijdig.png Graphic file (type png)
 <use ../../LaTeX/figures/tweezijdig.png>
-Package pdftex.def Info: ../../LaTeX/figures/tweezijdig.png  used on input line 219.
+Package pdftex.def Info: ../../LaTeX/figures/tweezijdig.png  used on input line 220.
 (pdftex.def)             Requested size: 161.40483pt x 64.55719pt.
 <../../LaTeX/figures/rechtszijdig.png, id=48, 1084.05pt x 433.62pt>
 File: ../../LaTeX/figures/rechtszijdig.png Graphic file (type png)
 <use ../../LaTeX/figures/rechtszijdig.png>
-Package pdftex.def Info: ../../LaTeX/figures/rechtszijdig.png  used on input line 219.
+Package pdftex.def Info: ../../LaTeX/figures/rechtszijdig.png  used on input line 220.
 (pdftex.def)             Requested size: 161.40483pt x 64.55719pt.
 
-Overfull \hbox (10.08647pt too wide) in paragraph at lines 214--221
+Overfull \hbox (10.08647pt too wide) in paragraph at lines 215--222
  [] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 228--228
+Underfull \hbox (badness 10000) in paragraph at lines 229--229
 []|\T1/bch/b/n/10.95 Probability
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 228--228
+Underfull \hbox (badness 10000) in paragraph at lines 229--229
 \T1/bch/b/n/10.95 dis-tri-bu-tion
  []
 
 
 
 [4 <../../LaTeX/figures/linkszijdig.png> <../../LaTeX/figures/tweezijdig.png> <../../LaTeX/figures/rechtszijdig.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 250--250
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
 []|\T1/bch/b/n/10.95 Probability
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 250--250
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
 \T1/bch/b/n/10.95 dis-tri-bu-tion
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 266--267
+
  []
 
 
@@ -1281,15 +1285,15 @@ Package rerunfilecheck Info: File `main_formula_sheet_P&S.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 52215 strings out of 468133
- 1271565 string characters out of 5430719
- 1822878 words of memory out of 5000000
- 80066 multiletter control sequences out of 15000+600000
+ 52181 strings out of 468133
+ 1271163 string characters out of 5430719
+ 1821083 words of memory out of 5000000
+ 80032 multiletter control sequences out of 15000+600000
  671130 words of font info for 92 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,20n,131p,856b,1224s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/charter/bchb8a.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/charter/bchr8a.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/charter/bchri8a.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cmextra/cmex8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on main_formula_sheet_P&S.pdf (5 pages, 323568 bytes).
+Output written on main_formula_sheet_P&S.pdf (5 pages, 323802 bytes).
 PDF statistics:
  147 PDF objects out of 1000 (max. 8388607)
  17 named destinations out of 1000 (max. 500000)

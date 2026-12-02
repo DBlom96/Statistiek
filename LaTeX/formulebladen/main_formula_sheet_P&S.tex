@@ -47,7 +47,7 @@
         \midrule
             \textbf{Sample \newline space:}         & Individual, separate values \newline e.g., $0, 1, 2, \ldots$  & Spectrum of values,\newline e.g., the interval $[0, 1]$.\\
         % \midrule
-            \textbf{Application:}                   & Counting / categorizing                                       & Measurements \\
+            \textbf{Application:}                   & Counting / categorizing                                       & Measuring \\
         % \midrule
             \textbf{Probability \newline concept:}  & Probability mass function $f(x) = P(X=x)$ \newline \begin{itemize} \item $f(x) \geq 0$ for all $x$ \item $\sum_{x} f(x) = 1$ \end{itemize} & Probability density function $f(x)$ \newline \begin{itemize} \item $f(x) \geq 0$ for all $x$ \item $\int_{-\infty}^{\infty} f(x) \dx = 1$ \end{itemize} \\
         % \midrule
@@ -108,7 +108,7 @@
     \begin{tabular}{lm{0.7\textwidth}}
         % \toprule
             \textbf{Marginal distributions:}    & $f_X(x) = \sum_{y} f_{X,Y}(x,y)$ (discrete) \newline $f_X(x) = \int_{y} f_{X,Y}(x,y) \dy$ (continuous) \\
-            \textbf{Conditional probability:}   & $f_{X \mid Y}(x \mid y) = \frac{f_{X,Y}(x,y)}{f_Y(y)}$ (discrete) \\
+            \textbf{Conditional probability:}   & $f_{X \mid Y}(x \mid y) = \frac{f_{X,Y}(x,y)}{f_Y(y)}$ \\
             \textbf{Covariance:}                & $\Cov{X}{Y} = E\left[ (X-E(X)) \cdot (Y - E(Y))\right] = E(XY) - E(X) \cdot E(Y)$ \\
             \textbf{Correlation coefficient:}   & $\rho(X,Y) = \frac{\Cov{X}{Y}}{\sigma(X) \cdot \sigma(Y)}$ \\        
         % \bottomrule
@@ -121,7 +121,7 @@
     \begin{tabular}{m{0.25\textwidth}m{0.7\textwidth}}
         % \toprule
             \textbf{Linearity of \newline expectation:}  & $E(aX+bY+c) = a \cdot E(X) + b \cdot E(Y) + c $ \\
-            \textbf{Variance of functions \newline of random variables:} & $V(aX+bY) = a^2 \cdot V(X) + b^2 \cdot V(Y) + 2a\cdot b\cdot  \Cov{X}{Y}$ \\
+            \textbf{Variance of functions \newline of random variables:} & $V(aX+bY) = a^2 \cdot V(X) + b^2 \cdot V(Y) + 2ab\cdot  \Cov{X}{Y}$ \\
         % \bottomrule
     \end{tabular}  
 \end{center}
@@ -146,9 +146,9 @@ Let $\hat{\Theta}$ be an estimator (random variable) and $\hat{\theta}$ an estim
             \textbf{Bias:}  & $\textrm{Bias}(\hat{\Theta}) = E(\hat{\Theta}) - \theta$ \\
             \textbf{Standard error:} & $\textrm{SE}(\hat{\Theta}) = \sqrt{V(\hat{\Theta})}$ \\
             \textbf{Mean squared error:} & $\textrm{MSE}(\hat{\Theta}) = E\left( (\hat{\Theta} - \theta)^2\right)=  V(\hat{\Theta}) + \textrm{Bias}(\Theta)^2$ \\
-            \textbf{Relative efficiency:} & $\frac{\textrm{MSE}(\hat{\Theta_1})}{\textrm{MSE}(\hat{\Theta_2})}$ \\[2ex]
+            \textbf{Relative efficiency:} & $\frac{\textrm{MSE}(\hat{\Theta}_1)}{\textrm{MSE}(\hat{\Theta}_2)}$ \\[2ex]
             \textbf{Maximum likelihood:} & \begin{itemize}
-                \item Define the likelihood function: $L(\theta) = \prod_{i=1}^n f(x_i; \theta) = f(x_1; \theta)\cdot f(x_2; \theta)\cdot\ldots\cdot f(x_n; \theta)$
+                \item Define the likelihood function: \[L(\theta) = \prod_{i=1}^n f(x_i; \theta) = f(x_1; \theta)\cdot f(x_2; \theta)\cdot\ldots\cdot f(x_n; \theta)\]
                 \item If necessary, take the log likelihood function $\ln{L(\theta)}$ (as products becomes sums when taking logs).
                 \item Determine the value of $\theta$ that maximizes $L(\theta)$ (or $\ln{L(\theta)}$).
             \end{itemize} \\
@@ -160,14 +160,15 @@ Let $\hat{\Theta}$ be an estimator (random variable) and $\hat{\theta}$ an estim
 \section*{Interval estimators:}
 
 \begin{center}
-    \begin{tabular}{m{0.4\textwidth}C{0.5\textwidth}}
+    \renewcommand{\arraystretch}{2}
+    \begin{tabular}{m{0.4\textwidth}m{0.02\textwidth}m{0.5\textwidth}}
     % \toprule
-        \textbf{$z$-value:}  & \textbf{TI:} $z_{\alpha/2} = \invnorm(\opp=1-\alpha/2, \mu=0, \sigma=1)$ \newline \textbf{Casio:} $z_{\alpha/2} = \invnormC(\opp=1-\alpha/2, \sigma=1,\mu=0)$ \\
-        \textbf{$t$-value:}  & \textbf{TI:} $t_{n-1,\alpha/2} = \invt(\opp=1-\alpha/2, \df=n-1)$ \newline \textbf{Casio:} $t_{n-1,\alpha/2} = \invtC(\opp=\alpha/2, \df=n-1)$ \\
-        \textbf{$100(1-\alpha)$\si{\percent}-confidence interval (CI) for the mean $\mu$ ($\sigma$ known):} & $[\overline{X} - z_{\alpha/2} \cdot \sigma / \sqrt{n}, \quad  \overline{X} + z_{\alpha/2} \cdot \sigma / \sqrt{n}]$ \\
-        \textbf{$100(1-\alpha)$\si{\percent}-confidence interval (CI) for the mean $\mu$ ($\sigma$ unknown):} & $[\overline{X} - t_{n-1,\alpha/2} \cdot S / \sqrt{n}, \quad  \overline{X} + t_{n-1,\alpha/2} \cdot S / \sqrt{n}]$ \\
-        \textbf{Minimum sample size for a \newline \textbf{$100(1-\alpha)$\si{\percent}-CI with error margin $\pm E$ \newline ($\sigma$ known):}} & $n \geq \left(\frac{z_{\alpha/2}\cdot \sigma}{E}\right)^2$ \\
-        \textbf{Minimum sample size for a \newline \textbf{$100(1-\alpha)$\si{\percent}-CI with error margin $\pm E$ \newline ($\sigma$ unknown):}} &
+        \textbf{$z$-value:}  && \textbf{TI:} $z_{\alpha/2} = \invnorm(\opp=1-\alpha/2, \mu=0, \sigma=1)$ \newline \textbf{Casio:} $z_{\alpha/2} = \invnormC(\opp=1-\alpha/2, \sigma=1,\mu=0)$ \\
+        \textbf{$t$-value:}  && \textbf{TI:} $t_{n-1,\alpha/2} = \invt(\opp=1-\alpha/2, \df=n-1)$ \newline \textbf{Casio:} $t_{n-1,\alpha/2} = \invtC(\opp=\alpha/2, \df=n-1)$ \\
+        \textbf{$100(1-\alpha)$\si{\percent}-confidence interval (CI) for the mean $\mu$ ($\sigma$ known):} && $[\overline{X} - z_{\alpha/2} \cdot \sigma / \sqrt{n}, \quad  \overline{X} + z_{\alpha/2} \cdot \sigma / \sqrt{n}]$ \\
+        \textbf{$100(1-\alpha)$\si{\percent}-confidence interval (CI) for the mean $\mu$ ($\sigma$ unknown):} && $[\overline{X} - t_{n-1,\alpha/2} \cdot S / \sqrt{n}, \quad  \overline{X} + t_{n-1,\alpha/2} \cdot S / \sqrt{n}]$ \\
+        \textbf{Minimum sample size for a \newline \textbf{$100(1-\alpha)$\si{\percent}-CI with error margin $\pm E$ \newline ($\sigma$ known):}} && $n \geq \left(\frac{z_{\alpha/2}\cdot \sigma}{E}\right)^2$ \\
+        \textbf{Minimum sample size for a \newline \textbf{$100(1-\alpha)$\si{\percent}-CI with error margin $\pm E$ \newline ($\sigma$ unknown):}} &&
         \begin{itemize} 
             \item Determine initial value for $n$ using formula above (as if $\sigma = s$).
             \item Fill in $y_1 = s / \sqrt{X} \cdot t_{X-1, \alpha/2}$ (see $t$-value). 
@@ -192,7 +193,7 @@ Let $\hat{\Theta}$ be an estimator (random variable) and $\hat{\theta}$ an estim
         \midrule
             \multicolumn{3}{c}{\textbf{Chi-square test ($\chi^2$)}} \\
         \midrule
-            Chi-square \newline goodness-of-fit & $X^2 = \sum_{i} \frac{(O_{i} - E_{i})^2}{E_{i}}$ & $\chi^2\left(\df=\text{\#categories-1}\right)$ \\
+            Chi-square \newline goodness-of-fit & $X^2 = \sum_{i} \frac{(O_{i} - E_{i})^2}{E_{i}}$ & $\chi^2\left(\df = k - p - 1\right)$ \\
         \midrule
             \multicolumn{3}{c}{\textbf{Correlation test ($\rho = 0$)}} \\ 
         \midrule
@@ -208,7 +209,7 @@ Let $\hat{\Theta}$ be an estimator (random variable) and $\hat{\theta}$ an estim
         \bottomrule
     \end{tabular}
 \end{center}
-
+\vspace{.5cm}
 \textbf{One-sided and two-sided hypothesis tests}
 \begin{center}
     \begin{tabular}{@{}c@{}c@{}c@{}}
@@ -233,46 +234,49 @@ Let $\hat{\Theta}$ be an estimator (random variable) and $\hat{\theta}$ an estim
             \midrule
                 \multicolumn{4}{c}{\emph{Critical region that needs to be solved with the \enquote{numeric solver} or \enquote{SolveN}:}} \\
             \midrule
-                $\chi^2(\df)$ & - & - & \textbf{TI:} $\chi^2\text{cdf}(g, 10^{99}, \df) = \alpha$ or \textbf{Casio:} \newline $\textrm{SolveN}(\textrm{ChiCD}(x, 10^{99}, \df)=\alpha,x)$ \\
+                $\chi^2(\df)$ & - & - & \textbf{TI:} $\chi^2\text{cdf}(g, 10^{99}, \df) = \alpha$ or \newline \textbf{Casio:} $\textrm{InvChiCD}(\alpha, \df)$ \\
             \bottomrule
         \end{tabular}
     \end{center}
 
-    \emph{N.B.: when using Casio: (i) the order is $\sigma$, $\mu$, and (ii) $\invtC$ computes boundary values with area on the right, so replace $\opp$ by $1 - \opp$ where applicable.}
+    \emph{N.B.: when using Casio: (i) the order is $\sigma$, $\mu$, and (ii) $\invtC$ and $\textrm{InvChiCD}$ compute boundary values with area on the right, so replace $\opp$ by $1 - \opp$ where applicable.}
 
 \newpage
 
 \textbf{$p$-values}
 \begin{center}
     \renewcommand{\arraystretch}{1.5}
-    \begin{tabular}{m{.13\textwidth}m{.09\textwidth}m{.16\textwidth}m{.29\textwidth}m{.16\textwidth}}
+    \begin{tabular}{m{.13\textwidth}m{.09\textwidth}m{.18\textwidth}m{.25\textwidth}m{.18\textwidth}}
         \toprule
-            \textbf{Probability distribution (under $H_0$)} & \textbf{Test \newline statistic} & \textbf{Left-sided} & \textbf{Two-sided} & \textbf{Right-sided} \\
+            \textbf{Probability distribution (under $H_0$)} & \textbf{Test \newline statistic} & \textbf{Left-sided \newline (compare with $\alpha$)} & \textbf{Two-sided \newline (compare with $\alpha/2$)} & \textbf{Right-sided \newline (compare with $\alpha$)} \\
         \midrule
-            $N(0, 1)$ & $Z$ & $p = P(Z \leq z)$ & $p =$ minimum of \newline  $P(Z \leq z)$ and $P(Z \leq z)$ & $p = P(Z \geq z)$ \\
+            $N(0, 1)$ & $Z$ & $p = P(Z \leq z)$ & $p =$ minimum of \newline  $P(Z \leq z)$ and $P(Z \geq z)$ & $p = P(Z \geq z)$ \\
         \midrule
-            $t(\df)$ & $T$ & $p = P(T \leq t)$ & $p =$ minimum of \newline $P(T \leq t)$ and $P(T \leq t)$ & $p = P(T \geq t)$\\
+            $t(\df)$ & $T$ & $p = P(T \leq t)$ & $p =$ minimum of \newline $P(T \leq t)$ and $P(T \geq t)$ & $p = P(T \geq t)$\\
         \midrule
-            $\chi^2(\df)$ & $X^2$ & $p = P(X^2 \leq \chi^2)$ & $p =$ minimum of \newline $P(X^2 \leq \chi^2)$ and $P(X^2 \leq \chi^2)$ & $p = P(X^2 \geq \chi^2)$\\
-            & & Compare with $\alpha$ & Compare with $\alpha/2$ & Compare with $\alpha$ \\
+            $\chi^2(\df)$ & $X^2$ & - & - & $p = P(X^2 \geq \chi^2)$\\
         \bottomrule
     \end{tabular}
 \end{center}
 
 \section*{Type-II errors}
 \begin{center}
-    \begin{tabular}{m{0.3\textwidth}m{0.65\textwidth}}
-        \textbf{Type-II error $\beta$ for a $z$-test (given $H_1: \mu = \mu_1$):} & \begin{itemize}\setlength\itemsep{1em}
-        \item Transform critical region for $N(0,1)$ to a critical region for $N(\mu_0, \sigma / \sqrt{n})$ using $x \mapsto \mu_0 + x \cdot \sigma / \sqrt{n}$.
-        \item $\beta = 1 - P(\overline{X} \text{ in critical region } | \mu = \mu_1)$ \newline $= 1 - \normalcdf(\ldots, \ldots, \mu_1, \sigma / \sqrt{n})$
-    \end{itemize}\\
-        \textbf{Minimum sample size $n$ such that $\beta \leq \beta_0$ and $\mu_1 = \mu_0 + \delta$:} & $n \geq \left( \frac{(z_{\alpha/2} + z_{\beta_0}) \cdot \sigma}{\delta}\right)^2$
+    \renewcommand{\arraystretch}{2}
+    \begin{tabular}{m{0.3\textwidth}m{0.6\textwidth}}
+        \textbf{Type-II error $\beta$ for a $z$-test (given $H_1: \mu = \mu_1$):} & Transform critical region for $N(0,1)$ to a critical region for $N(\mu_0, \sigma / \sqrt{n})$ using $x \mapsto \mu_0 + x \cdot \sigma / \sqrt{n}$.\newline
+        
+        $\begin{aligned}
+            \beta &= 1 - P(\overline{X} \text{ in critical region} \mid \mu = \mu_1) \\
+                  &= 1 - \normalcdf(\ldots, \ldots, \mu_1, \sigma / \sqrt{n})
+        \end{aligned}$ \\[1em]
+        
+        \textbf{Minimum sample size $n$ such that $\beta \leq \beta_0$ and $\mu_1 = \mu_0 + \delta$:} & $n \geq \left( \frac{(z_{\alpha/2} + z_{\beta_0}) \cdot \sigma}{\delta}\right)^2$ (two-sided) \newline $n \geq \left( \frac{(z_{\alpha} + z_{\beta_0}) \cdot \sigma}{\delta}\right)^2$ (one-sided)
     \end{tabular} 
 \end{center}
 
 \section*{Linear regression and correlation}
 \begin{center}
-    \renewcommand{\arraystretch}{1.8}
+    \renewcommand{\arraystretch}{2}
     \begin{tabular}{m{0.3\textwidth}m{0.6\textwidth}}
         % \toprule
         \textbf{Simple linear regression \newline model:} & $Y = \beta_0 + \beta_1 \cdot x + \epsilon$ \\
